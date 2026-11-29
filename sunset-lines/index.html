@@ -218,7 +218,15 @@ const px = x => (x - X0) * K, py = y => (Y1 - y) * K;
 const wx = p => p / K + X0, wy = p => Y1 - p / K;
 
 // ---------- data ----------
-const [NET, PLACES] = await Promise.all([fetch("network.json").then(r=>r.json()), fetch("places.json").then(r=>r.json())]);
+// versioned URLs so a browser never mixes a cached old data file with this page
+const DATA_V = "2026-11-29b";
+const [NET, RAW_PLACES] = await Promise.all([
+  fetch(`network.json?v=${DATA_V}`, {cache:"no-cache"}).then(r=>r.json()),
+  fetch(`places.json?v=${DATA_V}`, {cache:"no-cache"}).then(r=>r.json())]);
+// accept both the old [name,x,y] format and the current {n,s,x,y,c,a} one
+const PLACES = RAW_PLACES.map(p => Array.isArray(p)
+  ? {n:String(p[0]).split(",")[0].trim(), s:String(p[0]).split(",").slice(1).join(",").trim(), x:p[1], y:p[2], c:"landmark", a:0}
+  : p).filter(p => p && p.n);
 const STOPS = NET.stops, LINES = NET.lines;
 const SI = Object.fromEntries(STOPS.map((s,i)=>[s.id,i]));
 const MODES = {
@@ -416,14 +424,14 @@ const CATS = {
   bank:{l:"Banques", i:"🏦", k:"banque"},
 };
 PLACES.forEach(p => IDX.push({kind:"place", name:p.n, sub:`${CATS[p.c]?.l||""} · ${p.s}${p.a?" · position approx.":""}`, x:p.x, y:p.y, cat:p.c, approx:p.a}));
-const norm = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
+const norm = s => String(s ?? "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
 IDX.forEach(o => o.key = norm(o.name+" "+o.sub+" "+(o.cat?CATS[o.cat]?.k||"":"")));
 const CATIDX = Object.entries(CATS).map(([c,v])=>({kind:"cat", cat:c, name:v.l, n:PLACES.filter(p=>p.c===c).length, key:norm(v.l+" "+v.k)})).filter(c=>c.n);
 function search(q){
   q = norm(q.trim()); if (!q) return [];
   const words = q.split(/\s+/);
   const rank = {stop:0, area:1, place:2};
-  const cats = CATIDX.filter(c => words.every(w=>c.key.includes(w))).slice(0,2);
+  const cats = q.length < 3 ? [] : CATIDX.filter(c => words.every(w=>c.key.includes(w))).slice(0,2);
   return cats.concat(IDX.filter(o => words.every(w=>o.key.includes(w)))
     .sort((a,b)=> (norm(a.name).startsWith(q)?0:1)-(norm(b.name).startsWith(q)?0:1) || rank[a.kind]-rank[b.kind] || a.name.length-b.name.length)
     .slice(0,8-cats.length));
