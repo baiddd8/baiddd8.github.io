@@ -1,0 +1,278 @@
+NE 19th St | Decor District | 1024
+Crockett Ter | Decor District | 1029
+Catalan Blvd - U | Decor District | 1029
+NE 6th Ave - C | Decor District | 1024; 1029
+NE 6th Ave - B | Decor District | 1618
+NE 17th St | Decor District | 1024
+Catalan Blvd - T | Decor District | 1029
+NE 5th Ave - F | Stockyard | 1024; 1029
+NE 6th Ave - A | Stockyard | 1618
+NE 5th Ave - E | Stockyard | 1024
+Coral Ave - B | Stockyard | 1024
+Coral Ave - A | La Perle | 1024
+NW 4th St - B | Stockyard | 1024
+Del Rio Blvd - M | La Perle | 1024
+NE 5th Ave - D | Stockyard | 1029
+Catalan Blvd - S | Bayside | 1618
+Del Rio Blvd - L | La Perle | 1024
+NE 5th Ave - C | Stockyard | 1029
+Catalan Blvd - R | Stockyard | 1618
+NE 14th St | La Perle | LC
+NW 13th St | La Perle | LC
+Del Rio Blvd - K | La Perle | 1024; LC
+NE 5th Ave - A | Bayside | 1029
+Del Rio Blvd - I | La Perle | LC
+NW 12th St - A | La Perle | 1024
+Catalan Blvd - Q | Bayside | 1618
+NW 12th St - B | La Perle | 1024
+Catalan Blvd - P | Bayside | 1618
+Catalan Blvd - O | Bayside | 1618
+NE 4th Ave - B | Bayside | 1029
+NW 9th Ave - E | La Perle | 1024
+Del Rio Blvd - J | La Perle | LC
+Del Rio Blvd - G | La Perle | LC
+NE 4th Ave - A | Crosstown | 1029
+Catalan Blvd - N | Bayside | 1618
+Mirimar Dr - A | Crosstown | 1029
+Del Rio Blvd - H | La Perle | LC
+NW 9th Ave - D | La Perle | 1024
+Mirimar Dr - B | Crosstown | 1029
+Mirimar Dr - C | Bayside | 1029
+Del Rio Blvd - C | Rockridge | 1050
+Del Rio Blvd - E | Rockridge | 1050
+Del Rio Blvd - B | Rockridge | 1050
+Del Rio Blvd - D | Rockridge | 1071; 1050
+Del Rio Blvd - A | Rockridge | 1071; 1050
+NW 8th Ave - B | Rockridge | LC
+NW 8th Ave - A | Rockridge | 1024; LC
+NW 9th Ave - B | Rockridge | 1024
+Delphino Cir - C | Bayside | 1618
+Rialto Cswy - G | Crosstown | 1050
+Rialto Cswy - K | Bayside | 1050
+Rialto Cswy - E | Rockridge | 1071; 1050
+Rialto Cswy - I | Crosstown | 1050
+Northbrook Dr - E | Rockridge | 1050
+Rialto Cswy - L | Bayside | 1050
+Rialto Cswy - J | Bayside | 1050
+Rialto Cswy - F | Crosstown | 1050
+Northbrook Dr - D | Rockridge | 1071; 1050
+Rialto Cswy - D | Rockridge | 1071; 1050
+Rialto Cswy - C | Rockridge | 1071; LC; 1050
+Rialto Cswy - A | Rockridge | 1071; 420
+Delphino Cir - B | Bayside | 1618
+Catalan Blvd - M | Crosstown | 1029
+Rialto Cswy - B | Rockridge | 1024; 1071; 1050
+Catalan Blvd - L | Bayside | 1029
+NW 6th Ave | Rockridge | LC
+Omega Pkwy | Balsero | 1032
+North Vice Ave - K | Crosstown | 1071
+NW 9th St - A | Rockridge | 1024
+NW 9th Ave - A | Rockridge | 1024
+Delphino Cir - A | Bayside | 1618
+NW 9th St - B | Rockridge | 1024
+SR-25 - A | Balsero | 1050
+NW 9th St - C | Rockridge | 1024; LC
+Northbrook Dr - C | Rockridge | 1024; 420
+NE 1st Ave - E | Crosstown | Keys Loop; State Loop
+NE 1st Ave - D | Crosstown | State Loop
+NE 1st Ave - B | Crosstown | 1029
+Northbrook Dr - B | Rockridge | 1024; 420
+North Vice Ave - I | Crosstown | 1071
+Northbrook Dr - A | Rockridge | 1024
+Catalan Blvd - K | Panos Plaza | 1618
+NW 8th St - B | Rockridge | LC
+Catalan Blvd - J | Bayside | 1618
+NW 8th St - A | Rockridge | LC
+NE 1st Ave - A | Downtown | 1029
+Catalan Blvd - I | Downtown | 1618; N02
+North Vice Ave - G | Downtown | 1071
+NW 17th St - D | Balsero | A55
+NW 17th St - C | Balsero | A55
+SR-25 - B | Balsero | 1050
+NW 15th Ave - A | Balsero | A55; 1050
+NW 4th Ave - I | Little Cuba | 420
+NW 17th St - B | Balsero | A55
+NW 17th St - A | Balsero | A55
+NW 15th Ave - B | Balsero | A55; 1050
+North Vice Ave - F | Downtown | 1071
+NW 4th Ave - G | Little Cuba | 420
+Catalan Blvd - H | Downtown | 1618; N02
+Westbrook Dr - I | Salton | 1024; 1032
+North Vice Ave - E | Downtown | 1071
+NW 3rd St - C | Downtown | A55
+NW 19th St - C | Salton | A55
+NW 3rd St - B | Little Cuba | A55
+NW 1st Ave - B | Downtown | A55
+North Vice Ave - D | Downtown | 1071
+Westbrook Dr - H | Salton | 1024; 1032
+NW 4th Ave - F | Little Cuba | 420
+NW 1st Ave - A | Downtown | A55
+NW 19th St - B | Salton | A55
+North Vice Ave - C | Downtown | 1071
+NW 19th St - A | Salton | A55
+Catalan Blvd - G | Downtown | 1029; 1618; A55; N02
+North Vice Ave - B | Downtown | 1071
+SR-25 - C | Salton | A55; 69
+NW 4th Ave - E | Little Cuba | 420
+SR-25 - E | Salton | A55
+NE 1st St - B | Downtown | A55; N02
+NW 20th St - B | Salton | 1032
+Catalan Blvd - F | Downtown | N02
+NE 1st St - A | Downtown | A55
+NW 20th St - A | Salton | 1024; 1032
+Westbrook Dr - G | Salton | 1024
+NW 16th Ave - A | Salton | 69
+NW 18th Ave - B | Salton | State Loop
+NW 16th Ave - B | Salton | 1024
+North Vice Ave - A | Downtown | 1071; N02
+West Royale St - F | Downtown | N02
+East Royale St | Downtown | N02
+NW 16th Ave - C | Salton | 1032
+West Royale St - G | Downtown | N02
+NW 4th Ave - D | Little Cuba | 420
+I-97 - B | Downtown | N02
+Catalan Blvd - E | Downtown | 1029
+NW 4th Ave - C | Little Cuba | 420
+South Vice Ave - J | Downtown | 1071
+Westbrook Dr - F | Salton | 1032
+NW 18th Ave - A | Salton | Keys Loop
+Mariner's Hwy - A | Downtown | 1071; A55
+Mariner's Hwy - B | Downtown | A55
+West Royale St - C | Salton | N02
+Gulf St | Port VC | 69
+NE Vice Ct | Downtown | A55
+West Royale St - D | Salton | 69
+NW 4th Ave - B | Little Cuba | 420
+Westbrook Dr - E | Salton | 1032
+NW 4th Ave - A | Little Cuba | 420
+Catalan Blvd - D | Downtown | 1029
+SW 2nd St - A | Downtown | 420
+Catalan Blvd - C | Downtown | 1029
+Basin Dr | Port VC | 69
+Westbrook Dr - D | Salton | 1032
+Westbrook Dr - C | Salton | 1032
+Westbrook Dr - B | Salton | 1032
+Westbrook Dr - A | Salton | 1032
+SW 16th St | Salton | 1032
+Catalan Blvd - B | Tequesta | 1029
+South Vice Ave - I | Tequesta | 1071; 420
+Bayside Dr | Salton | 1032
+South Vice Ave - H | Tequesta | 1071; 420
+Catalan Blvd - A | Tequesta | 1029
+SW 4th Ave - B | Tequesta | 420
+SW 3rd St - A | Tequesta | 420
+SW 4th Ave - A | Tequesta | 420
+South Vice Ave - G | Tequesta | 1071; 1029
+SW 4th St - A | Tequesta | 420
+South Vice Ave - F | Tequesta | 1071
+SW 5th Ave - H | Tequesta | 420
+Harbor Sound Dr - B | Tequesta | 1029
+SW 5th Ave - G | Tequesta | 420
+South Vice Ave - E | Tequesta | 1071; 1029
+SW 5th Ave - F | Tequesta | 420
+South Vice Ave - D | Tequesta | 1071; 1029
+Harbor Sound Dr - A | Tequesta | 1029
+South Vice Ave - C | Tequesta | 1071
+SW 5th Ave - C | Peacock Bay | 420
+SW 7th St | Peacock Bay | 1029
+Barentine Dr | Catalan Key | 1071
+SW 9th Ave - D | Southside | 1032
+SW 5th Ave - B | Peacock Bay | 1029; 420
+South Vice Ave - B | Peacock Bay | 1029
+SW 9th Ave - C | Southside | 1032
+SW 8th St | Peacock Bay | 420
+SW 9th Ave - B | Southside | 1032
+SW 9th Ave - A | Southside | 1032
+Gloriana Key Rd - A | Gloriana Key | 1071
+South Vice Ave - A | Peacock Bay | 1029; 420
+Ocean Sound Rd - B | Catalan Key | 1071
+SW 3rd Ave - A | Southside | 1032
+Harbor Key Loop | Gloriana Key | 1071
+SW 5th Ave - A | Peacock Bay | 1029; 420
+Gloriana Key Rd - B | Gloriana Key | 1071
+SW 3rd Ave - B | Southside | 1032
+SW 3rd Ave - C | Southside | 1032
+SW 10th Ave - C | Southside | 1032
+I-97 - A | Peacock Bay | 1029
+SW 10th Ave - B | Southside | 1032
+SW 3rd Ave - D | Peacock Bay | 1029; 420
+Cicada Ave - B | Southside | 1029
+Cicada Ave - C | Southside | 1029
+Cicada Ave - D | Southside | 1029
+SW 10th Ave - A | Southside | 1032; 1029
+Northside Ave - B | Washington Beach | N02
+Northside Ave - A | Washington Beach | N02
+Atlantic Ave - S | Washington Beach | N02
+Atlantic Ave - R | Washington Beach | N02
+Atlantic Ave - Q | Washington Beach | 1618; N02
+Atlantic Ave - P | Washington Beach | N02
+Vineyard Dr - C | Washington Island | 1618; N02
+Vineyard Dr - A | Penmarch Isle | 1029; N02
+Shorebeach Rd - C | Washington Beach | 1618
+Shorebeach Rd - B | Washington Beach | 1618
+Atlantic Ave - O | Washington Beach | N02
+Atlantic Ave - N | Washington Beach | N02
+Shorebeach Rd - A | Washington Beach | 1618
+Atlantic Ave - M | Washington Beach | N02
+Atlantic Ave - L | Washington Beach | N02
+Azelia St - B | Washington Beach | N02
+Azelia St - A | Ocean Beach | 1050
+Rialto Cswy - S | Oldby Island | 1050
+Atlantic Ave - K | Washington Beach | 1618
+Rialto Cswy - T | Oldby Island | 1050
+Thompson Ave - P | Washington Beach | N02
+Atlantic Ave - J | Washington Beach | 1618
+Rialto Cswy - R | Casanova Island | 1050
+Thompson Ave - O | Ocean Beach | N02
+Rialto Cswy - Q | Casanova Island | 1050
+Atlantic Ave - I | Washington Beach | 1618
+Rialto Cswy - P | Vespucci Island | 1050
+Rialto Cswy - O | Vespucci Island | 1050
+Thompson Ave - N | Ocean Beach | N02
+Rialto Cswy - N | Catalan Island | 1050
+Thompson Ave - M | Ocean Beach | N02
+Rialto Cswy - M | Catalan Island | 1050
+Thompson Ave - L | Ocean Beach | N02
+Atlantic Ave - F | Ocean Beach | 1618
+Thompson Ave - K | Ocean Beach | N02
+Thompson Ave - J | Ocean Beach | N02
+Thompson Ave - I | Ocean Beach | N02
+Atlantic Ave - E | Ocean Beach | 1618
+Thompson Ave - H | Ocean Beach | N02
+Thompson Ave - G | Ocean Beach | N02
+Atlantic Ave - D | Ocean Beach | 1618
+Thompson Ave - F | Ocean Beach | N02
+Thompson Ave - E | Ocean Beach | N02
+Admiral Dr - A | Waxman Island | 1618
+Admiral Dr - B | Waxman Island | 1618
+Thompson Ave - D | Ocean Beach | N02
+Atlantic Ave - B | Ocean Beach | 1618
+Atlantic Ave - A | Ocean Beach | 1618
+Thompson Ave - C | Ocean Beach | N02
+Seaview Blvd | Ocean Beach | N02
+Koko Blvd - B | Ocean Beach | 1618
+Admiral Cswy - A | Waxman Island | N02
+Admiral Cswy - B | Waxman Island | N02
+Shore Dr - B | Ocean Beach | 1618
+Koko Blvd - A | Ocean Beach | 1618
+Shore Dr - A | Ocean Beach | 1618
+Thompson Ave - B | Ocean Beach | 1618
+Thompson Ave - A | Ocean Beach | 1618
+West Royale St - B | VCIA | N02
+VCIA Circular - B | VCIA Terminals | N02
+VCIA Circular - A | VCIA Terminals | N02
+El Joven Blvd - B | VCIA | 1032
+El Joven Blvd - A | VCIA | 1032
+Cicada Ave - A | Bluegrass | State Loop
+Palmetto Ave - B | Hamlet | State Loop; Keys Loop
+Palmetto Ave - A | Hamlet | State Loop
+US-82 - B | Grassrivers | State Loop
+Ocean Sound Rd - A | Key Lento | Keys Loop
+Sunbelt Hwy - B | Key Lento | Keys Loop
+Queen Palm Ave | Southwind | Keys Loop
+Sunbelt Hwy - A | Key Lento | Keys Loop
+Seabell Ave - A | Watson Bay | none
+US-9 - B | Port Gellhorn | State Loop
+US-9 - A | Port Gellhorn | State Loop
+Discovery St - B | Belville | State Loop
+Discovery St - A | Belville | none
