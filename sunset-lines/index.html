@@ -219,7 +219,7 @@ const wx = p => p / K + X0, wy = p => Y1 - p / K;
 
 // ---------- data ----------
 // versioned URLs so a browser never mixes a cached old data file with this page
-const DATA_V = "2026-11-29d";
+const DATA_V = "2026-11-29e";
 const [NET, RAW_PLACES] = await Promise.all([
   fetch(`network.json?v=${DATA_V}`, {cache:"no-cache"}).then(r=>r.json()),
   fetch(`places.json?v=${DATA_V}`, {cache:"no-cache"}).then(r=>r.json())]);
@@ -392,10 +392,11 @@ function plan(A, B, modes){
 const AREAS = {};
 STOPS.forEach(s => { (AREAS[s.area] ||= []).push(s); });
 const IDX = [];
-STOPS.forEach(s => IDX.push({kind:"stop", name:s.name, sub:`${[...stopLines[SI[s.id]]].join(" · ")} — ${s.area}`, x:s.x, y:s.y, rail:isRail(SI[s.id]), id:s.id}));
+STOPS.forEach(s => IDX.push({kind:"stop", name:s.name, sub:`${[...stopLines[SI[s.id]]].map(id=>LBY[id].short).join(" · ")} — ${s.area}${s.src==="est"||s.src==="est-name"||(s.est_name&&s.est_name===s.name)?" · nom estimé":""}`, x:s.x, y:s.y, rail:isRail(SI[s.id]), id:s.id, extra:s.est_name||""}));
 // in-game stop names (street + letter) with an approximate position in their neighbourhood
 const GAMESTOPS = (NET.gamestops||[]).map(([n,area,x,y,lines])=>({n,area,x,y,lines}));
-GAMESTOPS.forEach(g => IDX.push({kind:"stop", name:g.n, sub:`Arrêt du jeu · ${g.lines.length?g.lines.join(" · "):"—"} · ${g.area} · position approx.`, x:g.x, y:g.y, rail:false, alias:true, game:true}));
+const NETNAMES = new Set(STOPS.map(s=>s.name));
+GAMESTOPS.forEach(g => !NETNAMES.has(g.n) && IDX.push({kind:"stop", name:g.n, sub:`Arrêt du jeu · ${g.lines.length?g.lines.join(" · "):"—"} · ${g.area} · position approx.`, x:g.x, y:g.y, rail:false, alias:true, game:true}));
 Object.entries(AREAS).forEach(([a,ss]) => IDX.push({kind:"area", name:a, sub:"Quartier", x:ss.reduce((t,s)=>t+s.x,0)/ss.length, y:ss.reduce((t,s)=>t+s.y,0)/ss.length}));
 const CATS = {
   hair:{l:"Coiffeurs", i:"✂️", k:"coiffeur coiffure barbier barber salon beaute beauty hair"},
@@ -428,7 +429,7 @@ const CATS = {
 };
 PLACES.forEach(p => IDX.push({kind:"place", name:p.n, sub:`${CATS[p.c]?.l||""} · ${p.s}${p.a?" · position approx.":""}`, x:p.x, y:p.y, cat:p.c, approx:p.a}));
 const norm = s => String(s ?? "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g," ").trim();
-IDX.forEach(o => o.key = o.alias ? norm(o.name+" arret") : norm(o.name+" "+o.sub+" "+(o.cat?CATS[o.cat]?.k||"":"")));
+IDX.forEach(o => o.key = o.alias ? norm(o.name+" arret") : norm(o.name+" "+o.sub+" "+(o.extra||"")+" "+(o.cat?CATS[o.cat]?.k||"":"")));
 const CATIDX = Object.entries(CATS).map(([c,v])=>({kind:"cat", cat:c, name:v.l, n:PLACES.filter(p=>p.c===c).length, key:norm(v.l+" "+v.k)})).filter(c=>c.n);
 function search(q){
   q = norm(q.trim()); if (!q) return [];
