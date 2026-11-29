@@ -424,7 +424,7 @@ const CATS = {
   bank:{l:"Banques", i:"🏦", k:"banque"},
 };
 PLACES.forEach(p => IDX.push({kind:"place", name:p.n, sub:`${CATS[p.c]?.l||""} · ${p.s}${p.a?" · position approx.":""}`, x:p.x, y:p.y, cat:p.c, approx:p.a}));
-const norm = s => String(s ?? "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
+const norm = s => String(s ?? "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g," ").trim();
 IDX.forEach(o => o.key = norm(o.name+" "+o.sub+" "+(o.cat?CATS[o.cat]?.k||"":"")));
 const CATIDX = Object.entries(CATS).map(([c,v])=>({kind:"cat", cat:c, name:v.l, n:PLACES.filter(p=>p.c===c).length, key:norm(v.l+" "+v.k)})).filter(c=>c.n);
 function search(q){
@@ -742,7 +742,8 @@ document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{ state.tab=b.d
     box.innerHTML = items.map((o,i)=> o.kind==="cat"
       ? `<button data-i="${i}"><span class="ic">${CATS[o.cat].i}</span><span>Tous les lieux : ${esc(o.name)}<small>${o.n} sur la carte</small></span></button>`
       : `<button data-i="${i}"><span class="ic">${o.kind==="stop"?(o.rail?"🚇":"🚏"):o.kind==="area"?"🏙":o.cat?CATS[o.cat].i:"📍"}</span><span>${esc(o.name)}<small>${esc(o.sub)}</small></span></button>`).join("");
-    box.classList.toggle("on", items.length>0);
+    if (!items.length && inp.value.trim()) box.innerHTML = `<button disabled><span class="ic">🤷</span><span>Aucun résultat<small>Essaie un nom d'arrêt, de quartier ou de lieu, ou touche la carte</small></span></button>`;
+    box.classList.toggle("on", !!inp.value.trim());
   };
   inp.addEventListener("input", show);
   inp.addEventListener("focus", ()=>{ if (inp.value && !state[k]) show(); else if (state[k]) inp.select(); });
@@ -755,7 +756,7 @@ document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{ state.tab=b.d
     if (o.kind==="cat"){ inp.value = state[k]?state[k].name:""; state.cats.add(o.cat); state.pickFor=k; state.tab="places"; renderTabs(); render(); drawRoute(); drawPOI();
       const ref = state[k==="A"?"B":"A"]; const pts = PLACES.filter(p=>p.c===o.cat); fitWorld(ref ? pts.sort((a,b)=>dist(ref,a)-dist(ref,b)).slice(0,6).concat([ref]) : pts); expand(); return; }
     setPt(k,o); if (k==="A" && !state.B) $("#inB").focus(); };
-  box.addEventListener("mousedown", e=>{ const b=e.target.closest("button"); if (b){ e.preventDefault(); pick(items[+b.dataset.i]); } });
+  box.addEventListener("mousedown", e=>{ const b=e.target.closest("button[data-i]"); if (b){ e.preventDefault(); pick(items[+b.dataset.i]); } });
 });
 document.querySelectorAll("[data-clr]").forEach(b=>b.onclick=()=>{ setPt(b.dataset.clr,null); $("#in"+b.dataset.clr).focus(); });
 $("#swap").onclick=()=>{ const a=state.A; setPtQuiet("A",state.B); setPt("B",a); };
