@@ -1,0 +1,274 @@
+Vice City | Basin Dr | 69
+Vice City | Bayside Dr | 1032
+Vice City | Catalan Blvd — A | 1029
+Vice City | Catalan Blvd — B | 1029
+Vice City | Catalan Blvd — C | 1029
+Vice City | Catalan Blvd — D | 1029
+Vice City | Catalan Blvd — E | 1029
+Vice City | Catalan Blvd — F | N02
+Vice City | Catalan Blvd — G | 1029, 1618, A55, N02
+Vice City | Catalan Blvd — H | 1618, N02
+Vice City | Catalan Blvd — I | 1618, N02
+Vice City | Catalan Blvd — J | 1618
+Vice City | Catalan Blvd — K | 1618
+Vice City | Catalan Blvd — L | 1029
+Vice City | Catalan Blvd — M | 1029
+Vice City | Catalan Blvd — N | 1618
+Vice City | Catalan Blvd — O | 1618
+Vice City | Catalan Blvd — P | 1618
+Vice City | Catalan Blvd — Q | 1618
+Vice City | Catalan Blvd — R | 1618
+Vice City | Catalan Blvd — S | 1618
+Vice City | Catalan Blvd — T | 1029
+Vice City | Catalan Blvd — U | 1029
+Vice City | Cicada Ave — B | 1029
+Vice City | Cicada Ave — C | 1029
+Vice City | Cicada Ave — D | 1029
+Vice City | Coral Ave — A | 1024
+Vice City | Coral Ave — B | 1024
+Vice City | Crockett Ter | 1029
+Vice City | Del Rio Blvd — A | 1071, 1050
+Vice City | Del Rio Blvd — B | 1050
+Vice City | Del Rio Blvd — C | 1050
+Vice City | Del Rio Blvd — D | 1071, 1050
+Vice City | Del Rio Blvd — E | 1050
+Vice City | Del Rio Blvd — G | LC
+Vice City | Del Rio Blvd — H | LC
+Vice City | Del Rio Blvd — I | LC
+Vice City | Del Rio Blvd — J | LC
+Vice City | Del Rio Blvd — K | 1024, LC
+Vice City | Del Rio Blvd — L | 1024
+Vice City | Del Rio Blvd — M | 1024
+Vice City | Delphino Cir — A | 1618
+Vice City | Delphino Cir — B | 1618
+Vice City | Delphino Cir — C | 1618
+Vice City | East Royale St | N02
+Vice City | El Joven Blvd — A | 1032
+Vice City | El Joven Blvd — B | 1032
+Vice City | Gulf St | 69
+Vice City | Harbor Sound Dr — A | 1029
+Vice City | Harbor Sound Dr — B | 1029
+Vice City | I-97 — A | 1029
+Vice City | I-97 — B | N02
+Vice City | Mariner's Hwy — A | 1071, A55
+Vice City | Mariner's Hwy — B | A55
+Vice City | Mirimar Dr — A | 1029
+Vice City | Mirimar Dr — B | 1029
+Vice City | Mirimar Dr — C | 1029
+Vice City | NE 14th St | LC
+Vice City | NE 17th St | 1024
+Vice City | NE 19th St | 1024
+Vice City | NE 1st Ave — A | 1029
+Vice City | NE 1st Ave — B | 1029
+Vice City | NE 1st Ave — D | State Loop
+Vice City | NE 1st Ave — E | Keys Loop, State Loop
+Vice City | NE 1st St — A | A55
+Vice City | NE 1st St — B | A55, N02
+Vice City | NE 4th Ave — A | 1029
+Vice City | NE 4th Ave — B | 1029
+Vice City | NE 5th Ave — A | 1029
+Vice City | NE 5th Ave — C | 1029
+Vice City | NE 5th Ave — D | 1029
+Vice City | NE 5th Ave — E | 1024
+Vice City | NE 5th Ave — F | 1024, 1029
+Vice City | NE 6th Ave — A | 1618
+Vice City | NE 6th Ave — B | 1618
+Vice City | NE 6th Ave — C | 1024, 1029
+Vice City | NE Vice Ct | A55
+Vice City | North Vice Ave — A | 1071, N02
+Vice City | North Vice Ave — B | 1071
+Vice City | North Vice Ave — C | 1071
+Vice City | North Vice Ave — D | 1071
+Vice City | North Vice Ave — E | 1071
+Vice City | North Vice Ave — F | 1071
+Vice City | North Vice Ave — G | 1071
+Vice City | North Vice Ave — I | 1071
+Vice City | North Vice Ave — K | 1071
+Vice City | Northbrook Dr — A | 1024
+Vice City | Northbrook Dr — B | 1024, 420
+Vice City | Northbrook Dr — C | 1024, 420
+Vice City | Northbrook Dr — D | 1071, 1050
+Vice City | Northbrook Dr — E | 1050
+Vice City | NW 12th St — A | 1024
+Vice City | NW 12th St — B | 1024
+Vice City | NW 13th St | LC
+Vice City | NW 15th Ave — A | A55, 1050
+Vice City | NW 15th Ave — B | A55, 1050
+Vice City | NW 16th Ave — A | 69
+Vice City | NW 16th Ave — B | 1024
+Vice City | NW 16th Ave — C | 1032
+Vice City | NW 17th St — A | A55
+Vice City | NW 17th St — B | A55
+Vice City | NW 17th St — C | A55
+Vice City | NW 17th St — D | A55
+Vice City | NW 18th Ave — A | Keys Loop
+Vice City | NW 18th Ave — B | State Loop
+Vice City | NW 19th St — A | A55
+Vice City | NW 19th St — B | A55
+Vice City | NW 19th St — C | A55
+Vice City | NW 1st Ave — A | A55
+Vice City | NW 1st Ave — B | A55
+Vice City | NW 20th St — A | 1024, 1032
+Vice City | NW 20th St — B | 1032
+Vice City | NW 3rd St — B | A55
+Vice City | NW 3rd St — C | A55
+Vice City | NW 4th Ave — A | 420
+Vice City | NW 4th Ave — B | 420
+Vice City | NW 4th Ave — C | 420
+Vice City | NW 4th Ave — D | 420
+Vice City | NW 4th Ave — E | 420
+Vice City | NW 4th Ave — F | 420
+Vice City | NW 4th Ave — G | 420
+Vice City | NW 4th Ave — I | 420
+Vice City | NW 4th St — B | 1024
+Vice City | NW 6th Ave | LC
+Vice City | NW 8th Ave — A | 1024, LC
+Vice City | NW 8th Ave — B | LC
+Vice City | NW 8th St — A | LC
+Vice City | NW 8th St — B | LC
+Vice City | NW 9th Ave — A | 1024
+Vice City | NW 9th Ave — B | 1024
+Vice City | NW 9th Ave — D | 1024
+Vice City | NW 9th Ave — E | 1024
+Vice City | NW 9th St — A | 1024
+Vice City | NW 9th St — B | 1024
+Vice City | NW 9th St — C | 1024, LC
+Vice City | Omega Pkwy | 1032
+Vice City | Rialto Cswy — A | 1071, 420
+Vice City | Rialto Cswy — B | 1024, 1071, 1050
+Vice City | Rialto Cswy — C | 1071, LC, 1050
+Vice City | Rialto Cswy — D | 1071, 1050
+Vice City | Rialto Cswy — E | 1071, 1050
+Vice City | Rialto Cswy — F | 1050
+Vice City | Rialto Cswy — G | 1050
+Vice City | Rialto Cswy — I | 1050
+Vice City | Rialto Cswy — J | 1050
+Vice City | Rialto Cswy — K | 1050
+Vice City | Rialto Cswy — L | 1050
+Vice City | Rialto Cswy — M | 1050
+Vice City | Rialto Cswy — N | 1050
+Vice City | South Vice Ave — A | 1029, 420
+Vice City | South Vice Ave — B | 1029
+Vice City | South Vice Ave — C | 1071
+Vice City | South Vice Ave — D | 1071, 1029
+Vice City | South Vice Ave — E | 1071, 1029
+Vice City | South Vice Ave — F | 1071
+Vice City | South Vice Ave — G | 1071, 1029
+Vice City | South Vice Ave — H | 1071, 420
+Vice City | South Vice Ave — I | 1071, 420
+Vice City | South Vice Ave — J | 1071
+Vice City | SR-25 — A | 1050
+Vice City | SR-25 — B | 1050
+Vice City | SR-25 — C | A55, 69
+Vice City | SR-25 — E | A55
+Vice City | SW 10th Ave — A | 1032, 1029
+Vice City | SW 10th Ave — B | 1032
+Vice City | SW 10th Ave — C | 1032
+Vice City | SW 16th St | 1032
+Vice City | SW 2nd St — A | 420
+Vice City | SW 3rd Ave — A | 1032
+Vice City | SW 3rd Ave — B | 1032
+Vice City | SW 3rd Ave — C | 1032
+Vice City | SW 3rd Ave — D | 1029, 420
+Vice City | SW 3rd St — A | 420
+Vice City | SW 4th Ave — A | 420
+Vice City | SW 4th Ave — B | 420
+Vice City | SW 4th St — A | 420
+Vice City | SW 5th Ave — A | 1029, 420
+Vice City | SW 5th Ave — B | 1029, 420
+Vice City | SW 5th Ave — C | 420
+Vice City | SW 5th Ave — F | 420
+Vice City | SW 5th Ave — G | 420
+Vice City | SW 5th Ave — H | 420
+Vice City | SW 7th St | 1029
+Vice City | SW 8th St | 420
+Vice City | SW 9th Ave — A | 1032
+Vice City | SW 9th Ave — B | 1032
+Vice City | SW 9th Ave — C | 1032
+Vice City | SW 9th Ave — D | 1032
+Vice City | VCIA Circular — A | N02
+Vice City | VCIA Circular — B | N02
+Vice City | West Royale St — B | N02
+Vice City | West Royale St — C | N02
+Vice City | West Royale St — D | 69
+Vice City | West Royale St — F | N02
+Vice City | West Royale St — G | N02
+Vice City | Westbrook Dr — A | 1032
+Vice City | Westbrook Dr — B | 1032
+Vice City | Westbrook Dr — C | 1032
+Vice City | Westbrook Dr — D | 1032
+Vice City | Westbrook Dr — E | 1032
+Vice City | Westbrook Dr — F | 1032
+Vice City | Westbrook Dr — G | 1024
+Vice City | Westbrook Dr — H | 1024, 1032
+Vice City | Westbrook Dr — I | 1024, 1032
+Vice Beach | Atlantic Ave — A | 1618
+Vice Beach | Atlantic Ave — B | 1618
+Vice Beach | Atlantic Ave — D | 1618
+Vice Beach | Atlantic Ave — E | 1618
+Vice Beach | Atlantic Ave — F | 1618
+Vice Beach | Atlantic Ave — I | 1618
+Vice Beach | Atlantic Ave — J | 1618
+Vice Beach | Atlantic Ave — K | 1618
+Vice Beach | Atlantic Ave — L | N02
+Vice Beach | Atlantic Ave — M | N02
+Vice Beach | Atlantic Ave — N | N02
+Vice Beach | Atlantic Ave — O | N02
+Vice Beach | Atlantic Ave — P | N02
+Vice Beach | Atlantic Ave — Q | 1618, N02
+Vice Beach | Atlantic Ave — R | N02
+Vice Beach | Atlantic Ave — S | N02
+Vice Beach | Azelia St — A | 1050
+Vice Beach | Azelia St — B | N02
+Vice Beach | Koko Blvd — A | 1618
+Vice Beach | Koko Blvd — B | 1618
+Vice Beach | Northside Ave — A | N02
+Vice Beach | Northside Ave — B | N02
+Vice Beach | Rialto Cswy — Q | 1050
+Vice Beach | Rialto Cswy — R | 1050
+Vice Beach | Rialto Cswy — S | 1050
+Vice Beach | Rialto Cswy — T | 1050
+Vice Beach | Seaview Blvd | N02
+Vice Beach | Shore Dr — A | 1618
+Vice Beach | Shore Dr — B | 1618
+Vice Beach | Shorebeach Rd — A | 1618
+Vice Beach | Shorebeach Rd — B | 1618
+Vice Beach | Shorebeach Rd — C | 1618
+Vice Beach | Thompson Ave — A | 1618
+Vice Beach | Thompson Ave — B | 1618
+Vice Beach | Thompson Ave — C | N02
+Vice Beach | Thompson Ave — D | N02
+Vice Beach | Thompson Ave — E | N02
+Vice Beach | Thompson Ave — F | N02
+Vice Beach | Thompson Ave — G | N02
+Vice Beach | Thompson Ave — H | N02
+Vice Beach | Thompson Ave — I | N02
+Vice Beach | Thompson Ave — J | N02
+Vice Beach | Thompson Ave — K | N02
+Vice Beach | Thompson Ave — L | N02
+Vice Beach | Thompson Ave — M | N02
+Vice Beach | Thompson Ave — N | N02
+Vice Beach | Thompson Ave — O | N02
+Vice Beach | Thompson Ave — P | N02
+Vice Beach | Vineyard Dr — A | 1029, N02
+Vice Beach | Vineyard Dr — C | 1618, N02
+Vice-Dale County | Admiral Cswy — A | N02
+Vice-Dale County | Admiral Cswy — B | N02
+Vice-Dale County | Admiral Dr — A | 1618
+Vice-Dale County | Admiral Dr — B | 1618
+Vice-Dale County | Rialto Cswy — O | 1050
+Vice-Dale County | Rialto Cswy — P | 1050
+Hamlet | Cicada Ave — A | State Loop
+Hamlet | Palmetto Ave — B | State Loop, Keys Loop
+Key Lento | Ocean Sound Rd — A | Keys Loop
+Key Lento | Sunbelt Hwy — A | Keys Loop
+Gloriana Key | Gloriana Key Rd — A | 1071
+Gloriana Key | Gloriana Key Rd — B | 1071
+Gloriana Key | Harbor Key Loop | 1071
+Catalan Key | Barentine Dr | 1071
+Catalan Key | Ocean Sound Rd — B | 1071
+Mariana County | Queen Palm Ave | Keys Loop
+Mariana County | US-82 — B | State Loop
+Port Gellhorn | US-9 — A | State Loop
+Port Gellhorn | US-9 — B | State Loop
+Belville | Discovery St — B | State Loop
