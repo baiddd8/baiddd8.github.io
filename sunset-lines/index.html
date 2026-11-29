@@ -1,0 +1,659 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sunset Lines</title>
+<meta name="description" content="Calculateur d'itinéraires en transport en commun pour Leonida (projet de fan, non officiel).">
+<meta name="theme-color" content="#1A0B2E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231A0B2E'/%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23FFD23F'/%3E%3Cstop offset='.55' stop-color='%23FF8A3D'/%3E%3Cstop offset='1' stop-color='%23FF2E88'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M12 44a20 20 0 0 1 40 0z' fill='url(%23g)'/%3E%3Crect x='10' y='34' width='44' height='2.5' fill='%231A0B2E'/%3E%3Crect x='10' y='39.5' width='44' height='2.5' fill='%231A0B2E'/%3E%3Crect x='6' y='46' width='52' height='5' rx='2.5' fill='%232DE2E6'/%3E%3Ccircle cx='18' cy='48.5' r='3.4' fill='%23fff'/%3E%3Ccircle cx='46' cy='48.5' r='3.4' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#1A0B2E; --night-2:#241040; --night-3:#2F1656; --ink:#F6EEFF; --muted:#B7A6D6; --faint:#7D6A9E;
+  --pink:#FF2E88; --orange:#FF8A3D; --yellow:#FFD23F; --cyan:#2DE2E6; --green:#3DDC84;
+  --line:rgba(255,255,255,.08); --radius:16px;
+  --sun:linear-gradient(180deg,var(--yellow),var(--orange) 55%,var(--pink));
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--night);color:var(--ink);font-family:"Space Grotesk",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+.app{position:fixed;inset:0;display:grid;grid-template-columns:400px 1fr}
+@media (max-width:820px){.app{grid-template-columns:1fr}}
+
+/* ---------- map ---------- */
+#map{position:relative;overflow:hidden;background:#12081f;touch-action:none;cursor:grab}
+#map.drag{cursor:grabbing}
+#world{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+#world img{display:block;width:2550px;height:3700px;filter:brightness(.42) saturate(.55) hue-rotate(215deg) contrast(1.2);user-select:none;-webkit-user-drag:none;pointer-events:none}
+#world svg{position:absolute;left:0;top:0;width:2550px;height:3700px;overflow:visible}
+#map::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(26,11,46,.55),transparent 18%,transparent 75%,rgba(255,46,136,.12)),
+  repeating-linear-gradient(0deg,rgba(0,0,0,.08) 0 1px,transparent 1px 3px)}
+.lineSeg{fill:none;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.dim .lineSeg.base{opacity:.18}
+.stopDot{fill:#fff;stroke:var(--night);vector-effect:non-scaling-stroke;cursor:pointer}
+.stopDot.rail{fill:var(--night);stroke:#fff}
+.pin text{font-family:Audiowide,sans-serif;fill:#fff;paint-order:stroke;stroke:var(--night);stroke-width:4px;vector-effect:non-scaling-stroke}
+.mapbtns{position:absolute;right:14px;top:14px;display:flex;flex-direction:column;gap:8px;z-index:3}
+.mapbtns button{width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:rgba(36,16,64,.85);backdrop-filter:blur(8px);font-size:20px;line-height:1}
+.mapbtns button:hover{border-color:var(--cyan)}
+.hint{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);z-index:3;background:rgba(36,16,64,.88);border:1px solid var(--line);padding:8px 14px;border-radius:999px;font-size:13px;color:var(--muted);white-space:nowrap;pointer-events:none;transition:opacity .3s}
+@media (max-width:820px){.hint{display:none}}
+.tip{position:absolute;z-index:4;pointer-events:none;background:var(--night-2);border:1px solid var(--cyan);border-radius:10px;padding:6px 10px;font-size:13px;box-shadow:0 0 18px rgba(45,226,230,.3);display:none;max-width:240px}
+
+/* ---------- panel ---------- */
+.panel{position:relative;z-index:5;display:flex;flex-direction:column;min-height:0;background:linear-gradient(180deg,var(--night-2),var(--night) 40%);border-right:1px solid var(--line)}
+@media (max-width:820px){
+  .panel{position:fixed;left:0;right:0;bottom:0;max-height:72vh;border-right:0;border-top:1px solid var(--line);border-radius:22px 22px 0 0;box-shadow:0 -12px 40px rgba(0,0,0,.5);transition:max-height .3s}
+  .panel.collapsed{max-height:150px}
+  .grab{display:block!important}
+}
+.grab{display:none;width:44px;height:5px;border-radius:9px;background:var(--faint);margin:8px auto 0;border:0;padding:0}
+header{padding:18px 20px 10px;display:flex;align-items:center;gap:12px}
+.logo{width:44px;height:44px;flex:none;filter:drop-shadow(0 0 10px rgba(255,46,136,.45))}
+.brand{font-family:Audiowide,sans-serif;font-size:22px;letter-spacing:.06em;line-height:1;background:var(--sun);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tag{font-size:12px;color:var(--muted);margin-top:4px;letter-spacing:.08em;text-transform:uppercase}
+.scroll{overflow:auto;padding:4px 16px 24px;min-height:0;flex:1}
+@media (max-width:820px){header{padding:6px 16px 6px}}
+
+.od{position:relative;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:var(--radius);padding:6px}
+.field{display:flex;align-items:center;gap:10px;padding:4px 8px;position:relative}
+.field+.field{border-top:1px dashed var(--line)}
+.dot{width:12px;height:12px;border-radius:50%;flex:none}
+.dot.a{background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
+.dot.b{background:var(--pink);box-shadow:0 0 10px var(--pink)}
+.field input{flex:1;min-width:0;background:transparent;border:0;outline:0;padding:10px 0;font-size:16px}
+.field input::placeholder{color:var(--faint)}
+.clr{border:0;background:none;color:var(--faint);font-size:18px;padding:4px;display:none}
+.field.has .clr{display:block}
+.swap{position:absolute;right:-10px;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--night-3);font-size:16px;z-index:2}
+.swap:hover{border-color:var(--cyan)}
+.sugg{position:absolute;left:0;right:0;top:100%;z-index:20;background:var(--night-3);border:1px solid rgba(45,226,230,.4);border-radius:12px;margin-top:4px;max-height:280px;overflow:auto;display:none;box-shadow:0 12px 30px rgba(0,0,0,.5)}
+.sugg.on{display:block}
+.sugg button{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:none;border:0;padding:10px 12px;border-bottom:1px solid var(--line)}
+.sugg button:hover,.sugg button.k{background:rgba(45,226,230,.1)}
+.sugg small{color:var(--muted);display:block;font-size:12px}
+.sugg .ic{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-size:14px;flex:none;background:rgba(255,255,255,.06)}
+
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 4px}
+.chip{border:1px solid var(--line);background:rgba(255,255,255,.04);border-radius:999px;padding:6px 12px;font-size:13px;display:flex;align-items:center;gap:6px;color:var(--muted)}
+.chip[aria-pressed=true]{color:var(--ink);border-color:currentColor;background:rgba(255,255,255,.07)}
+.chip i{width:8px;height:8px;border-radius:50%;display:inline-block}
+
+h3{font-family:Audiowide,sans-serif;font-weight:400;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:20px 4px 10px}
+.empty{color:var(--muted);font-size:14px;line-height:1.5;padding:8px 4px}
+.empty b{color:var(--ink)}
+
+.card{width:100%;text-align:left;display:block;border:1px solid var(--line);background:rgba(255,255,255,.035);border-radius:var(--radius);padding:14px;margin-bottom:10px;transition:border-color .2s,background .2s}
+.card:hover{border-color:rgba(255,255,255,.2)}
+.card.sel{border-color:var(--cyan);background:rgba(45,226,230,.07);box-shadow:0 0 0 1px var(--cyan) inset,0 0 24px rgba(45,226,230,.15)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.dur{font-family:Audiowide,sans-serif;font-size:24px}
+.dur small{font-family:"Space Grotesk";font-size:14px;color:var(--muted);margin-left:2px}
+.badge{font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:999px;background:var(--sun);color:var(--night);font-weight:700;white-space:nowrap}
+.badge.alt{background:rgba(255,255,255,.08);color:var(--muted)}
+.legs{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin:10px 0 8px}
+.pill{font-weight:700;font-size:12px;padding:3px 7px;border-radius:6px;color:var(--night);line-height:1.2}
+.pill.walk{background:transparent;color:var(--muted);font-weight:500;padding:3px 2px}
+.chev{color:var(--faint);font-size:12px}
+.meta{font-size:13px;color:var(--muted);display:flex;gap:12px;flex-wrap:wrap}
+.co2{margin-top:10px;font-size:13px;display:flex;align-items:center;gap:8px;color:var(--green)}
+.co2 .bar{flex:1;height:5px;border-radius:9px;background:rgba(255,255,255,.08);overflow:hidden}
+.co2 .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--green),var(--cyan))}
+
+.steps{margin:6px 0 0;padding:0;list-style:none;position:relative}
+.steps li{position:relative;padding:0 0 14px 30px;font-size:14px;line-height:1.4}
+.steps li::before{content:"";position:absolute;left:9px;top:18px;bottom:-2px;width:3px;border-radius:3px;background:var(--c,var(--faint))}
+.steps li.w::before{background:repeating-linear-gradient(180deg,var(--faint) 0 3px,transparent 3px 7px)}
+.steps li:last-child::before{display:none}
+.steps li .n{position:absolute;left:2px;top:2px;width:17px;height:17px;border-radius:50%;border:3px solid var(--c,var(--faint));background:var(--night)}
+.steps small{color:var(--muted);display:block}
+.steps details summary{cursor:pointer;color:var(--muted);font-size:12px;margin-top:2px}
+.steps details ol{margin:6px 0 0;padding-left:16px;color:var(--muted);font-size:12px}
+
+.co2box{border:1px solid rgba(61,220,132,.35);background:rgba(61,220,132,.06);border-radius:var(--radius);padding:14px;margin-top:6px}
+.co2box .big{font-family:Audiowide,sans-serif;font-size:22px;color:var(--green)}
+.co2box p{margin:6px 0 0;font-size:13px;color:var(--muted);line-height:1.45}
+.back{border:0;background:none;color:var(--cyan);padding:6px 0;font-size:14px}
+
+.linelist button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;background:none;padding:9px 6px;border-radius:10px}
+.linelist button:hover,.linelist button.on{background:rgba(255,255,255,.05)}
+.linelist span.n{font-size:14px}
+.linelist small{color:var(--muted);font-size:12px;display:block}
+.foot{font-size:11.5px;color:var(--faint);line-height:1.5;padding:16px 4px 4px;border-top:1px solid var(--line);margin-top:18px}
+.foot a{color:var(--muted)}
+.tabs{display:flex;gap:6px;margin:14px 0 0}
+.tabs button{flex:1;border:1px solid var(--line);background:none;border-radius:10px;padding:8px;font-size:13px;color:var(--muted)}
+.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--pink);background:rgba(255,46,136,.08)}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="panel" id="panel">
+    <button class="grab" id="grab" aria-label="Agrandir ou réduire le panneau"></button>
+    <header>
+      <svg class="logo" viewBox="0 0 64 64" aria-hidden="true">
+        <defs><linearGradient id="sun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD23F"/><stop offset=".55" stop-color="#FF8A3D"/><stop offset="1" stop-color="#FF2E88"/></linearGradient></defs>
+        <rect width="64" height="64" rx="14" fill="#241040"/>
+        <path d="M12 44a20 20 0 0 1 40 0z" fill="url(#sun)"/>
+        <rect x="10" y="34" width="44" height="2.5" fill="#241040"/><rect x="10" y="39.5" width="44" height="2.5" fill="#241040"/>
+        <rect x="6" y="46" width="52" height="5" rx="2.5" fill="#2DE2E6"/>
+        <circle cx="18" cy="48.5" r="3.4" fill="#fff"/><circle cx="32" cy="48.5" r="3.4" fill="#fff"/><circle cx="46" cy="48.5" r="3.4" fill="#fff"/>
+      </svg>
+      <div><div class="brand">SUNSET LINES</div><div class="tag">Transports de Leonida</div></div>
+    </header>
+    <div class="scroll" id="scroll">
+      <div class="od">
+        <div class="field" id="fA"><span class="dot a"></span><input id="inA" placeholder="Départ : arrêt, lieu, quartier…" autocomplete="off" aria-label="Départ"><button class="clr" data-clr="A" aria-label="Effacer">×</button><div class="sugg" id="sA"></div></div>
+        <div class="field" id="fB"><span class="dot b"></span><input id="inB" placeholder="Arrivée" autocomplete="off" aria-label="Arrivée"><button class="clr" data-clr="B" aria-label="Effacer">×</button><div class="sugg" id="sB"></div></div>
+        <button class="swap" id="swap" aria-label="Inverser départ et arrivée" title="Inverser">⇅</button>
+      </div>
+      <div class="chips" id="modes"></div>
+      <div class="tabs" role="tablist">
+        <button role="tab" aria-selected="true" data-tab="trip">Itinéraires</button>
+        <button role="tab" aria-selected="false" data-tab="lines">Lignes</button>
+      </div>
+      <div id="out"></div>
+      <div class="foot">
+        Projet de fan non officiel, sans lien avec Rockstar Games. Réseau <b>estimé</b> : positions des gares et des arrêts d'après <a href="https://map.gtadb.org" target="_blank" rel="noopener">gtadb.org</a> (CC BY 4.0, fond de carte inclus), noms et terminus des lignes de bus d'après <a href="https://gta6gps.com/map/game/bus-stops" target="_blank" rel="noopener">GTA6 GPS</a>. L'ordre des arrêts et les temps de trajet sont des approximations, à vérifier en jeu. CO₂ : facteurs ADEME Base Carbone (ordres de grandeur), 1 unité de carte ≈ 1 m.
+      </div>
+    </div>
+  </aside>
+  <main id="map" aria-label="Carte du réseau">
+    <div id="world"><img id="mapimg" src="map.webp" alt=""><svg id="svg" viewBox="0 0 2550 3700"></svg></div>
+    <div class="mapbtns">
+      <button id="zin" aria-label="Zoomer">+</button>
+      <button id="zout" aria-label="Dézoomer">−</button>
+      <button id="zfit" aria-label="Recentrer" title="Recentrer">◎</button>
+    </div>
+    <div class="hint" id="hint">Touche la carte pour choisir ton départ, puis ton arrivée</div>
+    <div class="tip" id="tip"></div>
+  </main>
+</div>
+
+<script>
+(async function(){
+"use strict";
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+// ---------- world <-> image ----------
+const X0=-7800, Y1=7800, K=0.25;
+const px = x => (x - X0) * K, py = y => (Y1 - y) * K;
+const wx = p => p / K + X0, wy = p => Y1 - p / K;
+
+// ---------- data ----------
+const [NET, PLACES] = await Promise.all([fetch("network.json").then(r=>r.json()), fetch("places.json").then(r=>r.json())]);
+const STOPS = NET.stops, LINES = NET.lines;
+const SI = Object.fromEntries(STOPS.map((s,i)=>[s.id,i]));
+const MODES = {
+  bus:{label:"Bus", icon:"🚌", co2:0.113},
+  metro:{label:"Métro", icon:"🚇", co2:0.004},
+  mover:{label:"Metromover", icon:"🚝", co2:0.004},
+  train:{label:"Train", icon:"🚆", co2:0.028},
+};
+const CAR_CO2 = 0.218, CAR_WIND = 1.35, WALK = 1.35, WALK_WIND = 1.25;
+const MAX_WALK_ACCESS = 1100, MAX_WALK_TRANSFER = 450;
+const dist = (a,b) => Math.hypot(a.x-b.x, a.y-b.y);
+
+// stops serving lines
+const stopLines = STOPS.map(()=>new Set());
+LINES.forEach(l => l.stops.forEach(s => stopLines[SI[s]].add(l.id)));
+const LBY = Object.fromEntries(LINES.map(l=>[l.id,l]));
+const isRail = i => [...stopLines[i]].some(id => LBY[id].mode !== "bus");
+
+// walking transfers
+const walkNb = STOPS.map(()=>[]);
+for (let i=0;i<STOPS.length;i++) for (let j=i+1;j<STOPS.length;j++){
+  const d = dist(STOPS[i],STOPS[j]);
+  if (d < MAX_WALK_TRANSFER){ walkNb[i].push([j,d]); walkNb[j].push([i,d]); }
+}
+
+// ride edges: for each line, list of [from,to,seconds,line,posFrom,posTo]
+const rideFrom = STOPS.map(()=>[]);
+LINES.forEach(l => {
+  const n = l.stops.length;
+  for (let k=0;k<n-1;k++){
+    const a=SI[l.stops[k]], b=SI[l.stops[k+1]];
+    rideFrom[a].push({to:b, t:l.times[k], line:l.id, k, dir:1});
+    if (!l.loop) rideFrom[b].push({to:a, t:l.times[k], line:l.id, k, dir:-1});
+  }
+});
+
+// ---------- router ----------
+// state key: stop*64 + lineIndex(+1) ; line 0 = on foot
+const LIDX = Object.fromEntries(LINES.map((l,i)=>[l.id,i+1]));
+function route(A, B, opt){
+  const {banned=new Set(), modes, xferPen=120, walkW=1} = opt;
+  const heap = []; const best = new Map(); const prev = new Map();
+  const push = (k,c,p) => { if (c < (best.get(k) ?? Infinity)){ best.set(k,c); prev.set(k,p); heap.push([c,k]); up(heap.length-1); } };
+  function up(i){ while(i){ const p=(i-1)>>1; if (heap[p][0]<=heap[i][0]) break; [heap[p],heap[i]]=[heap[i],heap[p]]; i=p; } }
+  function pop(){ const t=heap[0], l=heap.pop(); if (heap.length){ heap[0]=l; let i=0; for(;;){ let a=2*i+1,b=a+1,m=i; if(a<heap.length&&heap[a][0]<heap[m][0])m=a; if(b<heap.length&&heap[b][0]<heap[m][0])m=b; if(m===i)break; [heap[m],heap[i]]=[heap[i],heap[m]]; i=m; } } return t; }
+  const ORIG = -1, DEST = -2;
+  // access
+  const acc = STOPS.map((s,i)=>[i,dist(A,s)]).sort((a,b)=>a[1]-b[1]);
+  const access = acc.filter(a=>a[1]<MAX_WALK_ACCESS); if (access.length<3) access.push(...acc.slice(access.length,3));
+  const egr = STOPS.map((s,i)=>[i,dist(B,s)]).sort((a,b)=>a[1]-b[1]);
+  const egress = new Map(egr.filter(a=>a[1]<MAX_WALK_ACCESS)); if (egress.size<3) egr.slice(0,3).forEach(([i,d])=>egress.set(i,d));
+  const walkT = d => d*WALK_WIND/WALK;
+  const direct = walkT(dist(A,B));
+  let bestDest = direct*walkW, destPrev = {type:"walkdirect"};
+  access.forEach(([i,d]) => push(i*64, walkT(d)*walkW, {type:"access", d, real:walkT(d)}));
+  const real = new Map(); access.forEach(([i,d])=>real.set(i*64, walkT(d)));
+  while (heap.length){
+    const [c,k] = pop();
+    if (c > (best.get(k) ?? Infinity) || c >= bestDest) continue;
+    const s = Math.floor(k/64), li = k%64;
+    const r = real.get(k);
+    if (li === 0){
+      // alight / on foot at s
+      if (egress.has(s)){ const e = walkT(egress.get(s)); const cc = c + e*walkW; if (cc < bestDest){ bestDest = cc; destPrev = {type:"egress", from:k, d:egress.get(s), real:r+e}; } }
+      for (const lid of stopLines[s]){
+        const L = LBY[lid]; if (banned.has(lid) || !modes.has(L.mode)) continue;
+        const p = prev.get(k); const firstBoard = p && p.type==="access";
+        const wait = L.headway*60/2;
+        const nk = s*64 + LIDX[lid], nc = c + wait + (firstBoard?0:xferPen);
+        if (nc < (best.get(nk) ?? Infinity)){ push(nk,nc,{type:"board", from:k, line:lid, wait}); real.set(nk, r+wait); }
+      }
+      const p = prev.get(k);
+      if (!(p && (p.type==="walk"||p.type==="access")))
+      for (const [j,d] of walkNb[s]){
+        const nk = j*64, t = walkT(d), nc = c + t*walkW + 30;
+        if (nc < (best.get(nk) ?? Infinity)){ push(nk,nc,{type:"walk", from:k, d}); real.set(nk, r+t); }
+      }
+    } else {
+      const lid = LINES[li-1].id;
+      for (const e of rideFrom[s]) if (e.line===lid){
+        const p = prev.get(k);
+        if (p && p.type==="ride" && p.dir!==e.dir) continue;
+        const nk = e.to*64+li, nc = c+e.t;
+        if (nc < (best.get(nk) ?? Infinity)){ push(nk,nc,{type:"ride", from:k, line:lid, dir:e.dir, t:e.t}); real.set(nk, r+e.t); }
+      }
+      const nk = s*64, nc = c;
+      if (nc < (best.get(nk) ?? Infinity)){ push(nk,nc,{type:"alight", from:k}); real.set(nk, r); }
+    }
+  }
+  // reconstruct
+  if (destPrev.type==="walkdirect") return {legs:[{kind:"walk", from:A, to:B, d:dist(A,B), t:direct}], total:direct, cost:direct};
+  const chain=[]; let k = destPrev.from;
+  while (k!==undefined){ const p = prev.get(k); chain.push([k,p]); k = p.from; if (p.type==="access") break; }
+  chain.reverse();
+  const legs=[]; const first = chain[0];
+  legs.push({kind:"walk", from:A, to:STOPS[Math.floor(first[0]/64)], d:first[1].d, t:walkT(first[1].d)});
+  let cur=null;
+  for (const [k,p] of chain.slice(1)){
+    const s = Math.floor(k/64);
+    if (p.type==="board"){ cur={kind:"ride", line:p.line, stops:[s], t:0, wait:p.wait}; legs.push(cur); }
+    else if (p.type==="ride"){ cur.stops.push(s); cur.t+=p.t; }
+    else if (p.type==="alight"){ cur=null; }
+    else if (p.type==="walk"){ const a = legs[legs.length-1]; legs.push({kind:"walk", from:STOPS[Math.floor(p.from/64)], to:STOPS[s], d:p.d, t:walkT(p.d), transfer:true}); }
+  }
+  const lastS = STOPS[Math.floor(destPrev.from/64)];
+  legs.push({kind:"walk", from:lastS, to:B, d:destPrev.d, t:walkT(destPrev.d)});
+  const clean = legs.filter(l => !(l.kind==="walk" && l.d < 25));
+  const total = clean.reduce((a,l)=>a+l.t+(l.wait||0),0) + Math.max(0, clean.filter(l=>l.kind==="ride").length-1)*60;
+  return {legs:clean, total, cost:bestDest};
+}
+
+function pathDist(leg){
+  let d=0; for (let i=1;i<leg.stops.length;i++) d+=dist(STOPS[leg.stops[i-1]],STOPS[leg.stops[i]]);
+  return d * (LBY[leg.line].mode==="bus"?1.35:1.2);
+}
+function enrich(r, A, B){
+  r.rides = r.legs.filter(l=>l.kind==="ride");
+  r.walkM = r.legs.filter(l=>l.kind==="walk").reduce((a,l)=>a+l.d*WALK_WIND,0);
+  r.co2 = r.rides.reduce((a,l)=>a+pathDist(l)/1000*MODES[LBY[l.line].mode].co2,0);
+  r.carKm = dist(A,B)*CAR_WIND/1000;
+  r.carCo2 = r.carKm*CAR_CO2;
+  r.saved = Math.max(0, r.carCo2 - r.co2);
+  r.sig = r.rides.map(l=>l.line).join(">") || "walk";
+  return r;
+}
+function plan(A, B, modes){
+  const out = new Map();
+  const add = (r, why) => { if (!r) return; enrich(r,A,B); if (!out.has(r.sig)) { r.why=why; out.set(r.sig,r); } };
+  const base = route(A,B,{modes});
+  add(base,"fast");
+  add(route(A,B,{modes, xferPen:900}),"fewx");
+  add(route(A,B,{modes, walkW:3}),"lesswalk");
+  // ban each line of the best → alternatives
+  const seen = new Set([base.sig]);
+  const queue = base.legs.filter(l=>l.kind==="ride").map(l=>new Set([l.line]));
+  let guard = 0;
+  while (queue.length && guard++ < 8){
+    const ban = queue.shift();
+    const r = route(A,B,{modes, banned:ban});
+    add(r,"alt");
+    if (!seen.has(r.sig)){ seen.add(r.sig); r.legs.filter(l=>l.kind==="ride").forEach(l=>{ const nb=new Set(ban); nb.add(l.line); queue.push(nb); }); }
+  }
+  let list = [...out.values()];
+  const fastest = Math.min(...list.map(r=>r.total));
+  list = list.filter(r => r.total <= fastest*2.2 + 600 || r.why==="fast");
+  if (list.some(r=>r.rides.length)) list = list.filter(r => r.rides.length || r.total < 20*60);
+  list.sort((a,b)=>a.total-b.total);
+  list = list.slice(0,5);
+  // labels
+  if (list.length){
+    list[0].label = "Le plus rapide";
+    const minX = Math.min(...list.map(r=>r.rides.length));
+    const fx = list.find(r=>r.rides.length===minX && !r.label); if (fx && minX < list[0].rides.length) fx.label = minX===1?"Direct":"Moins de changements";
+    const minW = Math.min(...list.map(r=>r.walkM));
+    const lw = list.find(r=>r.walkM===minW && !r.label); if (lw && minW < list[0].walkM-150) lw.label = "Moins de marche";
+    const minC = Math.min(...list.map(r=>r.co2));
+    const gr = list.find(r=>r.co2===minC && !r.label); if (gr && minC < list[0].co2-0.02) gr.label = "Le plus vert";
+  }
+  return list;
+}
+
+// ---------- search index ----------
+const AREAS = {};
+STOPS.forEach(s => { (AREAS[s.area] ||= []).push(s); });
+const IDX = [];
+STOPS.forEach(s => IDX.push({kind:"stop", name:s.name, sub:`${[...stopLines[SI[s.id]]].join(" · ")} — ${s.area}`, x:s.x, y:s.y, rail:isRail(SI[s.id]), id:s.id}));
+Object.entries(AREAS).forEach(([a,ss]) => IDX.push({kind:"area", name:a, sub:"Quartier", x:ss.reduce((t,s)=>t+s.x,0)/ss.length, y:ss.reduce((t,s)=>t+s.y,0)/ss.length}));
+PLACES.forEach(([n,x,y]) => { const [h,...r]=n.split(","); IDX.push({kind:"place", name:h.trim(), sub:r.join(",").trim(), x, y}); });
+const norm = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
+IDX.forEach(o => o.key = norm(o.name+" "+o.sub));
+function search(q){
+  q = norm(q.trim()); if (!q) return [];
+  const words = q.split(/\s+/);
+  const rank = {stop:0, area:1, place:2};
+  return IDX.filter(o => words.every(w=>o.key.includes(w)))
+    .sort((a,b)=> (norm(a.name).startsWith(q)?0:1)-(norm(b.name).startsWith(q)?0:1) || rank[a.kind]-rank[b.kind] || a.name.length-b.name.length)
+    .slice(0,8);
+}
+
+// ---------- state ----------
+const state = { A:null, B:null, modes:new Set(Object.keys(MODES)), results:[], sel:0, detail:false, tab:"trip", line:null };
+try { const m = JSON.parse(localStorage.getItem("sl-modes")); if (Array.isArray(m) && m.length) state.modes = new Set(m.filter(x=>MODES[x])); } catch(e){}
+
+// ---------- map view ----------
+const map = $("#map"), world = $("#world"), svg = $("#svg");
+const view = {s:.3, x:0, y:0};
+function apply(){ world.style.transform = `translate(${view.x}px,${view.y}px) scale(${view.s})`; drawStops(); }
+function fitTo(x0,y0,x1,y1,pad=60){
+  const r = map.getBoundingClientRect();
+  const panel = $("#panel"); const mobile = innerWidth<=820;
+  const bottom = mobile ? Math.min(panel.getBoundingClientRect().height, r.height*.55) : 0;
+  const W = r.width - pad*2, H = r.height - bottom - pad*2;
+  const s = Math.min(W/(x1-x0), H/(y1-y0), 2.2);
+  view.s = Math.max(.12, s); view.x = pad + (W-(x1-x0)*view.s)/2 - x0*view.s; view.y = pad + (H-(y1-y0)*view.s)/2 - y0*view.s;
+  apply();
+}
+function fitWorld(pts){
+  if (!pts.length) return fitTo(px(-2600),py(2600),px(2100),py(-2400));
+  const xs=pts.map(p=>px(p.x)), ys=pts.map(p=>py(p.y));
+  let [x0,x1,y0,y1]=[Math.min(...xs),Math.max(...xs),Math.min(...ys),Math.max(...ys)];
+  const m=Math.max(60,(x1-x0)*.08,(y1-y0)*.08); fitTo(x0-m,y0-m,x1+m,y1+m);
+}
+function zoomAt(f, cx, cy){
+  const ns = Math.min(4, Math.max(.1, view.s*f)); f = ns/view.s;
+  view.x = cx - (cx-view.x)*f; view.y = cy - (cy-view.y)*f; view.s = ns; apply();
+}
+map.addEventListener("wheel", e => { e.preventDefault(); const r=map.getBoundingClientRect(); zoomAt(Math.exp(-e.deltaY*0.0015), e.clientX-r.left, e.clientY-r.top); }, {passive:false});
+const ptrs = new Map(); let moved=0, pinch=null;
+map.addEventListener("pointerdown", e => { if (e.target.closest(".mapbtns")) return; map.setPointerCapture(e.pointerId); ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY}); moved=0; map.classList.add("drag");
+  if (ptrs.size===2){ const [a,b]=[...ptrs.values()]; pinch={d:Math.hypot(a.x-b.x,a.y-b.y)}; } });
+map.addEventListener("pointermove", e => {
+  if (!ptrs.has(e.pointerId)) { hover(e); return; }
+  const p = ptrs.get(e.pointerId); const dx=e.clientX-p.x, dy=e.clientY-p.y; p.x=e.clientX; p.y=e.clientY;
+  if (ptrs.size===2 && pinch){ const [a,b]=[...ptrs.values()]; const d=Math.hypot(a.x-b.x,a.y-b.y); const r=map.getBoundingClientRect(); zoomAt(d/pinch.d,(a.x+b.x)/2-r.left,(a.y+b.y)/2-r.top); pinch.d=d; moved+=10; return; }
+  moved += Math.abs(dx)+Math.abs(dy); view.x+=dx; view.y+=dy; world.style.transform=`translate(${view.x}px,${view.y}px) scale(${view.s})`;
+});
+const end = e => { if (!ptrs.has(e.pointerId)) return; ptrs.delete(e.pointerId); if (ptrs.size<2) pinch=null; map.classList.remove("drag");
+  if (moved<6 && ptrs.size===0 && e.type==="pointerup") clickMap(e); };
+map.addEventListener("pointerup", end); map.addEventListener("pointercancel", end);
+$("#zin").onclick = () => { const r=map.getBoundingClientRect(); zoomAt(1.5,r.width/2,r.height/2); };
+$("#zout").onclick = () => { const r=map.getBoundingClientRect(); zoomAt(1/1.5,r.width/2,r.height/2); };
+$("#zfit").onclick = () => focusCurrent();
+
+function toWorld(e){ const r=map.getBoundingClientRect(); return {x:wx((e.clientX-r.left-view.x)/view.s), y:wy((e.clientY-r.top-view.y)/view.s)}; }
+function nearestStop(p, maxPx=14){
+  let b=null, bd=Infinity; STOPS.forEach(s=>{ const d=dist(s,p)*K*view.s; if (d<bd){bd=d;b=s;} }); return bd<maxPx?b:null;
+}
+function clickMap(e){
+  const p = toWorld(e); const s = nearestStop(p);
+  const pt = s ? {name:s.name, sub:s.area, x:s.x, y:s.y, kind:"stop"} : {name:"Point sur la carte", sub:`${Math.round(p.x)}, ${Math.round(p.y)}`, x:p.x, y:p.y, kind:"pin"};
+  if (!state.A || (state.A && state.B)) { if (state.A && state.B) state.B=null; setPt("A", pt); } else setPt("B", pt);
+  $("#hint").style.opacity = 0;
+}
+const tip = $("#tip");
+function hover(e){
+  if (e.pointerType!=="mouse") return;
+  const s = nearestStop(toWorld(e), 10);
+  if (!s){ tip.style.display="none"; return; }
+  const r=map.getBoundingClientRect();
+  tip.innerHTML = `<b>${esc(s.name)}</b><br><span style="color:var(--muted)">${[...stopLines[SI[s.id]]].map(id=>pill(id)).join(" ")}</span>`;
+  tip.style.display="block"; tip.style.left=(e.clientX-r.left+14)+"px"; tip.style.top=(e.clientY-r.top+14)+"px";
+}
+
+// ---------- drawing ----------
+const NS="http://www.w3.org/2000/svg";
+const el = (n,a={},p) => { const e=document.createElementNS(NS,n); for (const k in a) e.setAttribute(k,a[k]); if (p) p.appendChild(e); return e; };
+const gLines = el("g",{},svg), gRoute = el("g",{},svg), gStops = el("g",{},svg), gPins = el("g",{},svg);
+const linePts = l => l.stops.map(id=>STOPS[SI[id]]).map(s=>`${px(s.x)},${py(s.y)}`).join(" ");
+function drawNetwork(){
+  gLines.innerHTML="";
+  const order = ["bus","train","metro","mover"];
+  [...LINES].sort((a,b)=>order.indexOf(a.mode)-order.indexOf(b.mode)).forEach(l=>{
+    const w = l.mode==="bus"?2.2:3.6;
+    const g = el("g",{"data-line":l.id},gLines);
+    if (l.mode!=="bus") el("polyline",{points:linePts(l),class:"lineSeg base",stroke:l.color,"stroke-width":w*3,opacity:.25},g);
+    el("polyline",{points:linePts(l),class:"lineSeg base",stroke:l.color,"stroke-width":w,"stroke-dasharray":l.mode==="train"?"10 6":"",opacity:l.mode==="bus"?.55:.95},g);
+  });
+}
+function drawStops(){
+  gStops.innerHTML="";
+  const r = 1/view.s;
+  const show = view.s > .45;
+  STOPS.forEach((s,i)=>{
+    const rail = isRail(i);
+    if (!rail && !show) return;
+    el("circle",{cx:px(s.x),cy:py(s.y),r:(rail?5:3.5)*r,class:"stopDot"+(rail?" rail":""),"stroke-width":rail?2.2:1.2},gStops);
+  });
+  drawPins();
+}
+function drawPins(){
+  gPins.innerHTML="";
+  const r=1/view.s;
+  [["A","#2DE2E6"],["B","#FF2E88"]].forEach(([k,c])=>{
+    const p = state[k]; if (!p) return;
+    const g = el("g",{class:"pin",transform:`translate(${px(p.x)},${py(p.y)}) scale(${r})`},gPins);
+    el("circle",{r:16,fill:c,opacity:.25},g); el("circle",{r:9,fill:c,stroke:"#fff","stroke-width":3},g);
+  });
+}
+function drawRoute(){
+  gRoute.innerHTML=""; svg.classList.remove("dim");
+  let pts=null;
+  if (state.tab==="lines" && state.line){
+    svg.classList.add("dim"); const l=LBY[state.line];
+    el("polyline",{points:linePts(l),class:"lineSeg",stroke:l.color,"stroke-width":12,opacity:.3},gRoute);
+    el("polyline",{points:linePts(l),class:"lineSeg",stroke:l.color,"stroke-width":5},gRoute);
+    return;
+  }
+  const r = state.results[state.sel]; if (!r) return;
+  svg.classList.add("dim");
+  r.legs.forEach(l=>{
+    if (l.kind==="walk"){
+      el("line",{x1:px(l.from.x),y1:py(l.from.y),x2:px(l.to.x),y2:py(l.to.y),class:"lineSeg",stroke:"#fff","stroke-width":3,"stroke-dasharray":"1 7",opacity:.9},gRoute);
+    } else {
+      const L=LBY[l.line]; const p=l.stops.map(i=>`${px(STOPS[i].x)},${py(STOPS[i].y)}`).join(" ");
+      el("polyline",{points:p,class:"lineSeg",stroke:L.color,"stroke-width":16,opacity:.28},gRoute);
+      el("polyline",{points:p,class:"lineSeg",stroke:L.color,"stroke-width":6},gRoute);
+    }
+  });
+}
+
+// ---------- UI ----------
+const pill = id => { const L=LBY[id]; return `<span class="pill" style="background:${L.color}">${esc(L.short)}</span>`; };
+const fmtMin = s => Math.max(1, Math.round(s/60));
+const fmtDur = s => { const m=fmtMin(s); return m<60?`${m}<small>min</small>`:`${Math.floor(m/60)}<small>h</small>${String(m%60).padStart(2,"0")}`; };
+const fmtKg = k => k<1 ? `${Math.round(k*1000)} g` : `${k.toFixed(1).replace(".",",")} kg`;
+const fmtM = m => m<1000 ? `${Math.round(m/10)*10} m` : `${(m/1000).toFixed(1).replace(".",",")} km`;
+
+function renderModes(){
+  $("#modes").innerHTML = Object.entries(MODES).map(([k,m])=>{
+    const c = LINES.find(l=>l.mode===k).color;
+    return `<button class="chip" data-mode="${k}" aria-pressed="${state.modes.has(k)}" style="${state.modes.has(k)?`color:${c}`:""}"><i style="background:${c}"></i><span style="color:var(--ink)">${m.icon} ${m.label}</span></button>`;
+  }).join("");
+}
+$("#modes").addEventListener("click", e => {
+  const b = e.target.closest("[data-mode]"); if (!b) return;
+  const m=b.dataset.mode; if (state.modes.has(m)) { if (state.modes.size>1) state.modes.delete(m); } else state.modes.add(m);
+  try { localStorage.setItem("sl-modes", JSON.stringify([...state.modes])); } catch(e){}
+  renderModes(); compute();
+});
+
+function setPt(k, p){
+  state[k] = p; const f = $("#f"+k), inp = $("#in"+k);
+  inp.value = p ? p.name : ""; f.classList.toggle("has", !!p);
+  drawPins(); compute();
+}
+function compute(){
+  state.detail=false; state.sel=0;
+  if (state.A && state.B){ state.results = plan(state.A, state.B, state.modes); state.tab="trip"; }
+  else state.results=[];
+  renderTabs(); render(); drawRoute();
+  if (state.A && state.B) focusCurrent();
+  else if (state.A||state.B){ const p=state.A||state.B; const s=Math.max(view.s,.6); const r=map.getBoundingClientRect(); view.s=s; view.x=r.width/2-px(p.x)*s; view.y=r.height*(innerWidth<=820?.3:.5)-py(p.y)*s; apply(); }
+  saveHash();
+}
+function focusCurrent(){
+  const r = state.results[state.sel];
+  if (state.tab==="lines" && state.line){ fitWorld(LBY[state.line].stops.map(id=>STOPS[SI[id]])); return; }
+  if (!r) return fitWorld([]);
+  const pts=[state.A,state.B]; r.legs.forEach(l=>{ if (l.kind==="ride") l.stops.forEach(i=>pts.push(STOPS[i])); });
+  fitWorld(pts);
+}
+
+function cardHTML(r,i){
+  const parts = r.legs.map(l => l.kind==="walk" ? `<span class="pill walk">🚶${fmtMin(l.t)}</span>` : pill(l.line)).join(`<span class="chev">›</span>`);
+  const pct = r.carCo2>0 ? Math.round(r.saved/r.carCo2*100) : 0;
+  const wait = r.rides.reduce((a,l)=>a+l.wait,0);
+  return `<button class="card${i===state.sel?" sel":""}" data-i="${i}">
+    <div class="row"><div class="dur">${fmtDur(r.total)}</div>${r.label?`<span class="badge${i?" alt":""}">${esc(r.label)}</span>`:""}</div>
+    <div class="legs">${parts}</div>
+    <div class="meta"><span>${r.rides.length? (r.rides.length-1? `${r.rides.length-1} changement${r.rides.length>2?"s":""}`:"Sans changement") : "À pied"}</span><span>🚶 ${fmtM(r.walkM)}</span>${wait?`<span>⏱ attente ~${fmtMin(wait)} min</span>`:""}</div>
+    <div class="co2"><span>🌱 −${fmtKg(r.saved)} CO₂</span><span class="bar"><i style="width:${pct}%"></i></span><span>${pct}%</span></div>
+  </button>`;
+}
+function detailHTML(r){
+  const steps = [];
+  steps.push(`<li style="--c:var(--cyan)"><span class="n"></span><b>${esc(state.A.name)}</b><small>Départ</small></li>`);
+  r.legs.forEach(l=>{
+    if (l.kind==="walk"){
+      steps.push(`<li class="w"><span class="n" style="border-color:var(--faint)"></span>🚶 Marcher ${fmtM(l.d*WALK_WIND)} · ${fmtMin(l.t)} min<small>jusqu'à ${esc(l.to.name||"destination")}</small></li>`);
+    } else {
+      const L=LBY[l.line], s=l.stops.map(i=>STOPS[i]);
+      const dirStop = (() => { const a=L.stops.indexOf(s[0].id), b=L.stops.indexOf(s[s.length-1].id); return STOPS[SI[L.loop? L.stops[L.stops.length-2] : (b>a? L.stops[L.stops.length-1] : L.stops[0])]].name; })();
+      const mid = s.slice(1,-1);
+      steps.push(`<li style="--c:${L.color}"><span class="n"></span>${pill(l.line)} <b>${esc(s[0].name)}</b>
+        <small>${MODES[L.mode].icon} ${MODES[L.mode].label} direction <b style="color:var(--ink)">${esc(dirStop)}</b> · toutes les ${L.headway} min</small>
+        <small>${s.length-1} arrêt${s.length>2?"s":""} · ${fmtMin(l.t)} min · ${fmtM(pathDist(l))}</small>
+        ${mid.length?`<details><summary>Voir les arrêts</summary><ol>${mid.map(x=>`<li>${esc(x.name)}</li>`).join("")}</ol></details>`:""}
+        <small style="margin-top:4px">Descendre à <b style="color:var(--ink)">${esc(s[s.length-1].name)}</b></small></li>`);
+    }
+  });
+  steps.push(`<li><span class="n" style="border-color:var(--pink)"></span><b>${esc(state.B.name)}</b><small>Arrivée</small></li>`);
+  const trees = r.saved/0.025; // ~25 kg CO2/an absorbés par un arbre → en jours
+  return `<button class="back" data-back>← Tous les itinéraires</button>
+    <div class="row" style="margin:6px 0 10px"><div class="dur">${fmtDur(r.total)}</div>${r.label?`<span class="badge">${esc(r.label)}</span>`:""}</div>
+    <ol class="steps">${steps.join("")}</ol>
+    <h3>Empreinte carbone</h3>
+    <div class="co2box">
+      <div class="big">−${fmtKg(r.saved)} CO₂</div>
+      <p>Ce trajet émet environ <b style="color:var(--ink)">${fmtKg(r.co2)}</b> de CO₂, contre <b style="color:var(--ink)">${fmtKg(r.carCo2)}</b> pour le même trajet seul·e en voiture (${fmtM(r.carKm*1000)}).
+      ${r.saved>0.05?`Soit ce qu'un arbre absorbe en ${Math.max(1,Math.round(r.saved/25*365))} jour${Math.round(r.saved/25*365)>1?"s":""}.`:""}</p>
+      <p>Cumul de tes trajets calculés ici : <b style="color:var(--green)">−${fmtKg(totalSaved())}</b></p>
+    </div>`;
+}
+let savedLog = {};
+try { savedLog = JSON.parse(localStorage.getItem("sl-co2")||"{}"); } catch(e){}
+function logSaving(r){ const key=`${state.A.name}>${state.B.name}>${r.sig}`; savedLog[key]=r.saved; try{ localStorage.setItem("sl-co2", JSON.stringify(savedLog)); }catch(e){} }
+const totalSaved = () => Object.values(savedLog).reduce((a,b)=>a+b,0);
+
+function linesHTML(){
+  const groups = ["metro","mover","train","bus"];
+  return `<div class="linelist">${groups.map(m=>`<h3>${MODES[m].icon} ${MODES[m].label}</h3>`+
+    LINES.filter(l=>l.mode===m).map(l=>`<button data-line="${l.id}" class="${state.line===l.id?"on":""}">${pill(l.id)}<span class="n">${esc(l.name.replace(/^[^·]*·\s*/,""))}<small>${l.stops.length - (l.loop?1:0)} arrêts · toutes les ${l.headway} min</small></span></button>`
+    + (state.line===l.id?`<ol style="margin:0 0 8px 54px;padding:0;color:var(--muted);font-size:13px;line-height:1.7">${(l.loop?l.stops.slice(0,-1):l.stops).map(id=>`<li>${esc(STOPS[SI[id]].name)}</li>`).join("")}</ol>`:"")).join("")).join("")}</div>`;
+}
+function render(){
+  const out = $("#out");
+  if (state.tab==="lines"){ out.innerHTML = linesHTML(); return; }
+  if (!(state.A && state.B)){
+    out.innerHTML = `<h3>Bienvenue</h3><p class="empty">Cherche un <b>arrêt</b>, un <b>quartier</b> ou un <b>lieu</b> (hôtel, boutique, plage…), ou touche directement la carte. Sunset Lines combine bus, métro, Metromover et train, et te propose plusieurs itinéraires avec leur <b>économie de CO₂</b>.</p>
+    <h3>Idées de trajets</h3>
+    ${[["VCIA Terminal","Washington Beach"],["Southside","Vice Decor District"],["Fleeca Field","Port Gellhorn"],["Key Lento","Crosstown"]].map(([a,b])=>`<button class="card" data-demo="${esc(a)}|${esc(b)}"><div class="row"><span>${esc(a)} → ${esc(b)}</span><span class="chev">›</span></div></button>`).join("")}
+    ${totalSaved()>0?`<div class="co2box" style="margin-top:16px"><div class="big">−${fmtKg(totalSaved())} CO₂</div><p>économisés sur tes trajets calculés ici, par rapport à la voiture.</p></div>`:""}`;
+    return;
+  }
+  const r = state.results;
+  if (state.detail && r[state.sel]){ logSaving(r[state.sel]); out.innerHTML = detailHTML(r[state.sel]); return; }
+  out.innerHTML = `<h3>${r.length} itinéraire${r.length>1?"s":""}</h3>` + r.map(cardHTML).join("") + `<p class="empty" style="font-size:12.5px">Touche un itinéraire pour le détail des étapes et ton bilan CO₂.</p>`;
+}
+$("#out").addEventListener("click", e=>{
+  const c = e.target.closest(".card[data-i]");
+  if (c){ const i=+c.dataset.i; if (state.sel===i) state.detail=true; state.sel=i; state.detail=true; render(); drawRoute(); focusCurrent(); $("#scroll").scrollTop=0; expand(); return; }
+  if (e.target.closest("[data-back]")){ state.detail=false; render(); return; }
+  const d = e.target.closest("[data-demo]");
+  if (d){ const [a,b]=d.dataset.demo.split("|"); const f=n=>IDX.find(o=>o.name===n); setPtQuiet("A",f(a)); setPt("B",f(b)); return; }
+  const ln = e.target.closest("[data-line]");
+  if (ln){ state.line = state.line===ln.dataset.line?null:ln.dataset.line; render(); drawRoute(); if (state.line) focusCurrent(); }
+});
+function setPtQuiet(k,p){ state[k]=p; $("#in"+k).value=p?p.name:""; $("#f"+k).classList.toggle("has",!!p); }
+
+function renderTabs(){ document.querySelectorAll("[data-tab]").forEach(b=>b.setAttribute("aria-selected", b.dataset.tab===state.tab)); }
+document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{ state.tab=b.dataset.tab; renderTabs(); render(); drawRoute(); if (state.tab==="trip") focusCurrent(); else if (state.line) focusCurrent(); });
+
+// autocomplete
+["A","B"].forEach(k=>{
+  const inp=$("#in"+k), box=$("#s"+k); let items=[], ki=-1;
+  const show = () => {
+    items = search(inp.value); ki=-1;
+    box.innerHTML = items.map((o,i)=>`<button data-i="${i}"><span class="ic">${o.kind==="stop"?(o.rail?"🚇":"🚏"):o.kind==="area"?"🏙":"📍"}</span><span>${esc(o.name)}<small>${esc(o.sub)}</small></span></button>`).join("");
+    box.classList.toggle("on", items.length>0);
+  };
+  inp.addEventListener("input", show);
+  inp.addEventListener("focus", ()=>{ if (inp.value && !state[k]) show(); else if (state[k]) inp.select(); });
+  inp.addEventListener("blur", ()=>setTimeout(()=>{ box.classList.remove("on"); if (state[k]) inp.value=state[k].name; },150));
+  inp.addEventListener("keydown", e=>{
+    if (e.key==="ArrowDown"||e.key==="ArrowUp"){ e.preventDefault(); ki=(ki+(e.key==="ArrowDown"?1:-1)+items.length)%items.length; box.querySelectorAll("button").forEach((b,i)=>b.classList.toggle("k",i===ki)); }
+    if (e.key==="Enter" && items.length){ pick(items[Math.max(ki,0)]); }
+  });
+  const pick = o => { box.classList.remove("on"); inp.blur(); setPt(k,o); if (k==="A" && !state.B) $("#inB").focus(); };
+  box.addEventListener("mousedown", e=>{ const b=e.target.closest("button"); if (b){ e.preventDefault(); pick(items[+b.dataset.i]); } });
+});
+document.querySelectorAll("[data-clr]").forEach(b=>b.onclick=()=>{ setPt(b.dataset.clr,null); $("#in"+b.dataset.clr).focus(); });
+$("#swap").onclick=()=>{ const a=state.A; setPtQuiet("A",state.B); setPt("B",a); };
+
+// mobile sheet
+const panel=$("#panel");
+function expand(){ panel.classList.remove("collapsed"); }
+$("#grab").onclick=()=>panel.classList.toggle("collapsed");
+
+// share via hash
+function saveHash(){
+  const enc = p => p ? `${Math.round(p.x)},${Math.round(p.y)},${encodeURIComponent(p.name)}` : "";
+  const h = state.A&&state.B ? `#a=${enc(state.A)}&b=${enc(state.B)}` : "";
+  history.replaceState(null,"",h||location.pathname);
+}
+function loadHash(){
+  const m = new URLSearchParams(location.hash.slice(1)); const dec = s => { if(!s) return null; const [x,y,...n]=s.split(","); return {x:+x,y:+y,name:decodeURIComponent(n.join(",")),sub:""}; };
+  const a=dec(m.get("a")), b=dec(m.get("b"));
+  if (a&&b){ setPtQuiet("A",a); setPt("B",b); return true; }
+}
+
+// ---------- init ----------
+drawNetwork(); renderModes(); renderTabs();
+if (!loadHash()){ render(); fitWorld([]); }
+addEventListener("resize", ()=>focusCurrent());
+window.__SL = {plan, STOPS, LINES, IDX};
+})();
+</script>
+</body>
+</html>
