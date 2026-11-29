@@ -219,7 +219,7 @@ const wx = p => p / K + X0, wy = p => Y1 - p / K;
 
 // ---------- data ----------
 // versioned URLs so a browser never mixes a cached old data file with this page
-const DATA_V = "2026-11-29e";
+const DATA_V = "2026-11-29f";
 const [NET, RAW_PLACES] = await Promise.all([
   fetch(`network.json?v=${DATA_V}`, {cache:"no-cache"}).then(r=>r.json()),
   fetch(`places.json?v=${DATA_V}`, {cache:"no-cache"}).then(r=>r.json())]);
@@ -392,7 +392,7 @@ function plan(A, B, modes){
 const AREAS = {};
 STOPS.forEach(s => { (AREAS[s.area] ||= []).push(s); });
 const IDX = [];
-STOPS.forEach(s => IDX.push({kind:"stop", name:s.name, sub:`${[...stopLines[SI[s.id]]].map(id=>LBY[id].short).join(" · ")} — ${s.area}${s.src==="est"||s.src==="est-name"||(s.est_name&&s.est_name===s.name)?" · nom estimé":""}`, x:s.x, y:s.y, rail:isRail(SI[s.id]), id:s.id, extra:s.est_name||""}));
+STOPS.forEach(s => IDX.push({kind:"stop", name:s.name, sub:`${[...stopLines[SI[s.id]]].map(id=>LBY[id].short).join(" · ")} — ${s.area}${s.src==="game-approx"?" · arrêt du jeu · position approx.":s.src==="est"||s.src==="est-name"?" · nom estimé":""}`, x:s.x, y:s.y, rail:isRail(SI[s.id]), id:s.id, extra:s.est_name||""}));
 // in-game stop names (street + letter) with an approximate position in their neighbourhood
 const GAMESTOPS = (NET.gamestops||[]).map(([n,area,x,y,lines])=>({n,area,x,y,lines}));
 const NETNAMES = new Set(STOPS.map(s=>s.name));
@@ -563,7 +563,7 @@ function drawStops(){
     if (!rail && !show) return;
     el("circle",{cx:px(s.x),cy:py(s.y),r:(rail?5:3.5)*r,class:"stopDot"+(rail?" rail":""),"stroke-width":rail?2.2:1.2},gStops);
   });
-  if (view.s > .9) GAMESTOPS.forEach(g => el("circle",{cx:px(g.x),cy:py(g.y),r:2.6*r,fill:"#FF2E88",opacity:.75},gStops));
+  if (view.s > .9) GAMESTOPS.forEach(g => !NETNAMES.has(g.n) && el("circle",{cx:px(g.x),cy:py(g.y),r:2.6*r,fill:"#FF2E88",opacity:.75},gStops));
   drawPins();
 }
 function drawPins(){
