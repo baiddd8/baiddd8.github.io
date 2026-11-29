@@ -698,10 +698,7 @@ function render(){
   if (state.tab==="lines"){ out.innerHTML = linesHTML(); return; }
   if (state.tab==="places"){ out.innerHTML = placesHTML(); return; }
   if (!(state.A && state.B)){
-    out.innerHTML = `<h3>Bienvenue</h3><p class="empty">Cherche un <b>arrêt</b>, un <b>quartier</b> ou un <b>lieu</b> (hôtel, boutique, plage…), ou touche directement la carte. Sunset Lines combine bus, métro, Metromover et train, et te propose plusieurs itinéraires avec leur <b>économie de CO₂</b>.</p>
-    <h3>Idées de trajets</h3>
-    ${[["VCIA Terminal","Washington Beach"],["Southside","Vice Decor District"],["Fleeca Field","Port Gellhorn"],["Key Lento","Crosstown"]].map(([a,b])=>`<button class="card" data-demo="${esc(a)}|${esc(b)}"><div class="row"><span>${esc(a)} → ${esc(b)}</span><span class="chev">›</span></div></button>`).join("")}
-    ${totalSaved()>0?`<div class="co2box" style="margin-top:16px"><div class="big">−${fmtKg(totalSaved())} CO₂</div><p>économisés sur tes trajets calculés ici, par rapport à la voiture.</p></div>`:""}`;
+    out.innerHTML = `<h3>Bienvenue</h3><p class="empty">Cherche un <b>arrêt</b>, un <b>quartier</b> ou un <b>lieu</b> (hôtel, boutique, plage…), ou touche directement la carte. Sunset Lines combine bus, métro, Metromover et train, et te propose plusieurs itinéraires avec leur <b>économie de CO₂</b>.</p>    ${totalSaved()>0?`<div class="co2box" style="margin-top:16px"><div class="big">−${fmtKg(totalSaved())} CO₂</div><p>économisés sur tes trajets calculés ici, par rapport à la voiture.</p></div>`:""}`;
     return;
   }
   const r = state.results;
