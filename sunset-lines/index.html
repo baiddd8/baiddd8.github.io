@@ -139,6 +139,9 @@ h3{font-family:Audiowide,sans-serif;font-weight:400;font-size:13px;letter-spacin
 .pill{font-weight:700;font-size:12px;padding:3px 7px;border-radius:6px;color:var(--night);line-height:1.2}
 .pill.walk{background:transparent;color:var(--muted);font-weight:500;padding:3px 2px}
 .chev{color:var(--faint);font-size:12px}
+.board{font-size:13px;margin:-2px 0 8px;color:var(--ink)}
+.board .pill{font-size:11px;padding:2px 6px}
+.hint2{color:var(--muted)}
 .meta{font-size:13px;color:var(--muted);display:flex;gap:12px;flex-wrap:wrap}
 .co2{margin-top:10px;font-size:13px;display:flex;align-items:center;gap:8px;color:var(--green)}
 .co2 .bar{flex:1;height:5px;border-radius:9px;background:rgba(255,255,255,.08);overflow:hidden}
@@ -389,7 +392,8 @@ function plan(A, B, modes){
   // labels
   if (list.length){
     list[0].label = "Le plus rapide";
-    const minX = Math.min(...list.map(r=>r.rides.length));
+    const minX = Math.min(...list.filter(r=>r.rides.length).map(r=>r.rides.length));
+    list.forEach(r=>{ if (!r.rides.length && !r.label) r.label="À pied"; });
     const fx = list.find(r=>r.rides.length===minX && !r.label); if (fx && minX < list[0].rides.length) fx.label = minX===1?"Direct":"Moins de changements";
     const minW = Math.min(...list.map(r=>r.walkM));
     const lw = list.find(r=>r.walkM===minW && !r.label); if (lw && minW < list[0].walkM-150) lw.label = "Moins de marche";
@@ -673,6 +677,8 @@ function cardHTML(r,i){
   return `<button class="card${i===state.sel?" sel":""}" data-i="${i}">
     <div class="row"><div class="dur">${fmtDur(r.total)}</div>${r.label?`<span class="badge${i?" alt":""}">${esc(r.label)}</span>`:""}</div>
     <div class="legs">${parts}</div>
+    ${(()=>{ const f=r.rides[0]; if(!f) return ""; const st=STOPS[f.stops[0]]; const w=r.legs[0].kind==="walk"&&r.legs[0].d>=25;
+      return `<div class="board">${w?`🚶 ${fmtMin(r.legs[0].t)} min jusqu'à `:"Monter à "}<b>${esc(st.name)}</b> ${pill(f.line)}${w&&state.A&&state.A.id&&SI[state.A.id]!==undefined&&!stopLines[SI[state.A.id]].has(f.line)?` <span class="hint2">(la ${esc(LBY[f.line].short)} ne passe pas à ${esc(state.A.name)})</span>`:""}</div>`; })()}
     <div class="meta"><span>${r.rides.length? (r.rides.length-1? `${r.rides.length-1} changement${r.rides.length>2?"s":""}`:"Sans changement") : "À pied"}</span><span>🚶 ${fmtM(r.walkM)}</span>${wait?`<span>⏱ attente ~${fmtMin(wait)} min</span>`:""}</div>
     <div class="co2"><span>${r.saved<0.01?(r.rides.length?"🌱 ≈ comme la voiture":"🌱 0 émission"):`🌱 −${fmtKg(r.saved)} CO₂`}</span><span class="bar"><i style="width:${pct}%"></i></span><span>${pct}%</span></div>
   </button>`;
