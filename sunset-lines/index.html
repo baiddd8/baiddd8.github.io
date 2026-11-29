@@ -219,7 +219,7 @@ const wx = p => p / K + X0, wy = p => Y1 - p / K;
 
 // ---------- data ----------
 // versioned URLs so a browser never mixes a cached old data file with this page
-const DATA_V = "2026-11-29f";
+const DATA_V = "2026-11-29g";
 const [NET, RAW_PLACES] = await Promise.all([
   fetch(`network.json?v=${DATA_V}`, {cache:"no-cache"}).then(r=>r.json()),
   fetch(`places.json?v=${DATA_V}`, {cache:"no-cache"}).then(r=>r.json())]);
@@ -543,7 +543,23 @@ function drawPOI(){
     const t = el("text",{"text-anchor":"middle","dominant-baseline":"central","font-size":13,y:1},g); t.textContent = CATS[q.c].i;
   });
 }
-const linePts = l => l.stops.map(id=>STOPS[SI[id]]).map(s=>`${px(s.x)},${py(s.y)}`).join(" ");
+const linePts = l => (l.path ? l.path.map(([x,y])=>`${px(x)},${py(y)}`) : l.stops.map(id=>STOPS[SI[id]]).map(s=>`${px(s.x)},${py(s.y)}`)).join(" ");
+// part of a line's traced path between two stops (falls back to straight stop-to-stop)
+function projT(path, q){ let best=1e18, bt=0, acc=0; for (let i=1;i<path.length;i++){ const a=path[i-1], b=path[i]; const dx=b[0]-a[0], dy=b[1]-a[1], L2=dx*dx+dy*dy||1e-9;
+  const t=Math.max(0,Math.min(1,((q.x-a[0])*dx+(q.y-a[1])*dy)/L2)); const ex=a[0]+dx*t-q.x, ey=a[1]+dy*t-q.y, d=ex*ex+ey*ey; if (d<best){best=d; bt=acc+Math.sqrt(L2)*t;} acc+=Math.sqrt(L2);} return bt; }
+function pathSlice(L, ids){
+  const stopsPts = ids.map(i=>[STOPS[i].x,STOPS[i].y]);
+  if (!L.path) return stopsPts;
+  const P=L.path, t0=projT(P,STOPS[ids[0]]), t1=projT(P,STOPS[ids[ids.length-1]]);
+  const lo=Math.min(t0,t1), hi=Math.max(t0,t1); const out=[]; let acc=0;
+  const at=(i,t)=>[P[i-1][0]+(P[i][0]-P[i-1][0])*t, P[i-1][1]+(P[i][1]-P[i-1][1])*t];
+  for (let i=1;i<P.length;i++){ const seg=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1])||1e-9;
+    if (acc+seg>=lo && acc<=hi){ if (!out.length) out.push(at(i,Math.max(0,(lo-acc)/seg))); out.push(acc+seg<=hi?P[i]:at(i,(hi-acc)/seg)); }
+    acc+=seg; }
+  if (out.length<2) return stopsPts;
+  if (t0>t1) out.reverse();
+  return [stopsPts[0], ...out, stopsPts[stopsPts.length-1]];
+}
 function drawNetwork(){
   gLines.innerHTML="";
   const order = ["bus","train","metro","mover"];
@@ -590,7 +606,7 @@ function drawRoute(){
     if (l.kind==="walk"){
       el("line",{x1:px(l.from.x),y1:py(l.from.y),x2:px(l.to.x),y2:py(l.to.y),class:"lineSeg",stroke:"#fff","stroke-width":3,"stroke-dasharray":"1 7",opacity:.9},gRoute);
     } else {
-      const L=LBY[l.line]; const p=l.stops.map(i=>`${px(STOPS[i].x)},${py(STOPS[i].y)}`).join(" ");
+      const L=LBY[l.line]; const p=pathSlice(L,l.stops).map(([x,y])=>`${px(x)},${py(y)}`).join(" ");
       el("polyline",{points:p,class:"lineSeg",stroke:L.color,"stroke-width":16,opacity:.28},gRoute);
       el("polyline",{points:p,class:"lineSeg",stroke:L.color,"stroke-width":6},gRoute);
     }
