@@ -1,7 +1,7 @@
-// Mesure d'audience Google Analytics (même propriété que baiddd.github.io), chargée seulement après accord.
+// Mesure d'audience Google Analytics (propriété « baiddd8 », séparée du CV), chargée seulement après accord.
 // Un seul fichier pour tout baiddd8.github.io : le choix est gardé pour tout le site (et /tipar, /creux…).
 (function () {
-  var ID = 'G-FXBSKJK5LL';
+  var ID = 'G-6B35FJ4385';
   var KEY = 'baiddd8-analytics';
   function get() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
   function set(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
