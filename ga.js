@@ -21,8 +21,8 @@
     b.style.cssText = 'position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:9999;max-width:520px;margin:0 auto;'
       + 'background:#1f1419;color:#fff;border-radius:14px;padding:14px 16px;font:14px/1.45 system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.25);'
       + 'display:flex;flex-wrap:wrap;gap:10px;align-items:center';
-    var t = document.createElement('span'); t.style.cssText = 'flex:1 1 100%';
-    t.textContent = "J'aimerais savoir combien de personnes visitent ce site (Google Analytics, sans publicité). D'accord\u00a0?";
+    var t = document.createElement('span'); t.style.cssText = 'flex:1 1 auto';
+    t.textContent = "Statistiques de visite (Google Analytics)\u00a0?";
     function btn(label, primary, v) {
       var x = document.createElement('button'); x.type = 'button'; x.textContent = label;
       x.style.cssText = 'font:600 14px system-ui,sans-serif;border-radius:10px;padding:9px 14px;cursor:pointer;min-height:40px;'
@@ -31,7 +31,7 @@
       return x;
     }
     var row = document.createElement('div'); row.style.cssText = 'display:flex;gap:8px;margin-left:auto';
-    row.append(btn('Refuser', false, 'no'), btn('Accepter', true, 'yes'));
+    row.append(btn('Refuser', false, 'no'), btn('OK', true, 'yes'));
     b.append(t, row);
     document.body.appendChild(b);
   }
